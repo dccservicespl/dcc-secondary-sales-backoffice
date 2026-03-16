@@ -1,0 +1,31 @@
+@import "../../../assets/layout/styles/app/variables";
+
+.item {
+    &_member_container {
+        padding: 15px;
+        border-bottom: 1px solid $tw-color-slate-200;
+    }
+    &_new_member_header {
+        padding: 16px;
+        color: $tw-color-indigo-800;
+        size: 16px;
+    }
+
+    &_member_name {
+        color: $tw-color-slate-800;
+        font-size: 16px;
+    }
+}
+
+.desc {
+    &_header {
+        color: $tw-color-slate-600;
+        font-size: 16px;
+    }
+
+    &_item {
+        color: $tw-color-slate-800;
+        font-size: 14px;
+        font-weight: 600;
+    }
+}

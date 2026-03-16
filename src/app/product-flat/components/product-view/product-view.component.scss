@@ -1,0 +1,50 @@
+@import "../../../../assets/layout/styles/app/variables";
+.p-fileipload::ng-deep {
+    .choose-btn {
+        background-color: $tw-color-indigo-200 !important;
+        color: $tw-color-indigo-700 !important;
+
+        &:hover {
+            background-color: $tw-color-indigo-300 !important;
+            color: $tw-color-indigo-800 !important;
+        }
+    }
+}
+
+.p-fileupload .p-fileupload-content {
+    background: #ffffff;
+    padding: 2rem 1rem;
+    border: none !important;
+    color: #495057;
+    border-bottom-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+}
+
+.video-link-entry-container {
+    min-width: 350px;
+}
+
+.doc-container {
+    border-radius: 4px;
+    box-shadow: 1px 2px 14px $tw-color-gray-200;
+}
+.p-image{
+    border-radius: 30px !important;
+}
+.rounded-image{
+    border-radius: 50%;
+}
+.tabs-header-wrapper {
+    display: flex;
+    align-items: flex-start;
+    /* Aligns button with the top header row */
+    position: relative;
+}
+
+/* This pushes the button to the far right of the headers */
+.tab-side-button {
+    margin-top: 5px;
+    /* Adjust this to align perfectly with your header height */
+    margin-left: auto;
+    padding-right: 10px;
+}

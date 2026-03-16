@@ -1,0 +1,19 @@
+version: '3.6'
+services:
+  web:
+    build: 
+      context: .
+      dockerfile: Dockerfile.dev
+    networks:
+      - oshea
+    ports:
+      - "3000:3000/tcp"
+    volumes:
+      - ./src:/app/src
+
+      
+networks:
+  oshea:
+    ipam:
+      config:
+        - subnet: 172.22.0.0/24

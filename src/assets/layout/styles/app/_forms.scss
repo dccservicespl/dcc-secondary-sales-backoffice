@@ -1,0 +1,31 @@
+@import "./variables";
+.icon-section {
+    text-align: center;
+    max-width: 115px;
+    margin-left: $tw-m-10;
+}
+
+.form-header {
+    padding-bottom: $tw-p-2;
+    border-bottom: 1px solid $tw-color-slate-200;
+    h3 {
+        font-size: $tw-font-lg;
+        color: $tw-color-slate-600;
+        // color: $tw-color-indigo-500;
+        margin-bottom: $tw-m-1;
+        font-weight: 600;
+    }
+
+    p {
+        color: $tw-color-slate-500;
+    }
+}
+
+.form-container {
+    .form-dropdown::ng-deep {
+        .p-dropdown {
+            min-width: 200px;
+            width: 100%;
+        }
+    }
+}

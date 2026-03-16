@@ -1,0 +1,10 @@
+.add-input::ng-deep {
+    max-width: 388px;
+    .p-inputtext {
+        border: 1px solid var(--indigo-200) !important;
+    }
+}
+
+.content {
+    min-height: 100vh;
+}

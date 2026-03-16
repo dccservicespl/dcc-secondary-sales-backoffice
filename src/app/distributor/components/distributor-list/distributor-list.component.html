@@ -1,0 +1,106 @@
+<section class="" data-bs-backdrop="static">
+    <div class="header">
+        <div class="header-text">
+            <h3> Distributor Management</h3>
+            <p>View and manage Distributor</p>
+        </div>
+    </div>
+
+
+    <div class="mt-4 shadow-card content">
+        <div class="flex justify-content-between align-items-center">
+            <div class="flex justify-content-start align-items-center">
+                <div class="action-btn-tertiary">
+                    <p-button label="Filter" icon="pi pi-filter" styleClass="" class="mr-2"
+                        (click)="op.toggle($event)" *ngIf="(filterCount$ | async)! <= 0"></p-button>
+                </div>
+                <p-button label="Filter" icon="pi pi-filter" [badge]="(filterCount$ | async)!.toString()" styleClass=""
+          class="mr-2" (click)="op.toggle($event)" *ngIf="(filterCount$ | async)! > 0"></p-button>
+
+                <p-overlayPanel #op>
+                    <ng-template pTemplate="content">
+                        <div [formGroup]="filters">
+                            <div class="flex-flex-column">
+                              <div class="mt-4 flex flex-column">
+                                <label for="distributorName">Distributor Name</label>
+                                <app-distributor-dropdown class = "mt-2" [control] = "filters.controls['distributorName'] | formControl"
+                                >
+                                </app-distributor-dropdown>
+                              </div>
+                              
+                              <div class="mt-4 flex flex-column">
+                                <label for="companyZone">Zone</label>
+                                <app-generic-master-dropdown [control]="filters.controls['companyZone'] | formControl" fieldType="zone" class="mt-2" placeholder="Choose Company Zone"></app-generic-master-dropdown>
+                              </div>
+                              <!-- <div class="mt-4 flex flex-column">
+                                <label for="associateName">Associated Name</label>
+                                <input pInputText class="mt-2 w-full" placeholder="Enter Associated Name" formControlName="associateName" />
+                              </div> -->
+                              <div class="mt-4 flex flex-column">
+                                <label for="associateName">Associated Name</label>
+                                <app-distributor-associated-name
+                              class = "mt-2" [control] = "filters.controls['associateName'] | formControl"
+                              placeholder = "Search Associated Name">
+                              </app-distributor-associated-name>
+                              </div>
+                              
+                            </div>
+                          </div>
+                        <div class="mt-5 w-full">
+                            <p-button label="Apply" class="mt-4 w-full" styleClass="w-full"
+                                (onClick)="applyFilters(op)"></p-button>
+                        </div>
+                    </ng-template>
+                </p-overlayPanel>
+
+                <div class="action-btn-tertiary">
+                    <p-button label="" icon="pi pi-filter-slash" styleClass="action-btn-tertiary" (onClick)="clearFilters()"></p-button>
+                </div>
+            </div>
+
+            <div class="flex justify-content-start align-items-center">
+
+                <button pButton label="Add Distributor" icon="pi pi-plus-circle" [routerLink]="['add']"
+                    class="ml-4"></button>
+            </div>
+        </div>
+
+
+        <div class="mt-4 user-table">
+            <p-table [value]="(distributorList$ | async) || []" [tableStyle]="{ 'min-width': '50rem' }"
+                styleClass="p-datatable-striped">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th>Name</th>
+                        <th>Zone</th>
+                        <th>Region</th>
+                        <th>Stockist</th>
+                        <th>Associated</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-distributor let-i="rowIndex">
+                    <tr [@enter]="{value: '', params: {delay: i* 100}}">
+                        <td>{{distributor.distributorName}}</td>
+                        <td>{{distributor.companyZoneName}}</td>
+                        <td>{{distributor.region}}</td>
+                        <td>{{distributor.stockistType}}</td>
+                        <td>{{distributor.userFullName}}</td>
+                    </tr>
+
+                </ng-template>
+            </p-table>
+
+            <div class="table-paginator">
+
+                <div class="mt-2">
+                    <p-paginator [rows]="(size$ | async)!" [totalRecords]="(recordCount$ | async)!"
+                        (onPageChange)="paginate($event)" [showCurrentPageReport]="true"
+                        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} Records"
+                        [rowsPerPageOptions]="[10, 20, 30]" [scrollLeft]="true">
+                    </p-paginator>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

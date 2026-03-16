@@ -1,0 +1,205 @@
+// color pallete
+
+$tw-color-transparent: transparent;
+$tw-color-current: currentColor;
+$tw-color-primary: #ef4b0f;
+$tw-color-black: #000000;
+$tw-color-white: #ffffff;
+$tw-color-gray-50: #f9fafb;
+$tw-color-gray-100: #f3f4f6;
+$tw-color-gray-200: #e5e7eb;
+$tw-color-gray-300: #d1d5db;
+$tw-color-gray-400: #9ca3af;
+$tw-color-gray-500: #6b7280;
+$tw-color-gray-600: #4b5563;
+$tw-color-gray-700: #374151;
+$tw-color-gray-800: #1f2937;
+$tw-color-gray-900: #111827;
+$tw-color-red-50: #fef2f2;
+$tw-color-red-100: #fee2e2;
+$tw-color-red-200: #fecaca;
+$tw-color-red-300: #fca5a5;
+$tw-color-red-400: #f87171;
+$tw-color-red-500: #ef4444;
+$tw-color-red-600: #dc2626;
+$tw-color-red-700: #b91c1c;
+$tw-color-red-800: #991b1b;
+$tw-color-red-900: #7f1d1d;
+$tw-color-yellow-50: #fffbeb;
+$tw-color-yellow-100: #fef3c7;
+$tw-color-yellow-200: #fde68a;
+$tw-color-yellow-300: #fcd34d;
+$tw-color-yellow-400: #fbbf24;
+$tw-color-yellow-500: #f59e0b;
+$tw-color-yellow-600: #d97706;
+$tw-color-yellow-700: #b45309;
+$tw-color-yellow-800: #92400e;
+$tw-color-yellow-900: #78350f;
+$tw-color-orange-50: #fff8f1;
+$tw-color-orange-100: #feecdc;
+$tw-color-orange-200: #fcd9bd;
+$tw-color-orange-300: #fdba8c;
+$tw-color-orange-400: #ff8a4c;
+$tw-color-orange-500: #ff5a1f;
+$tw-color-orange-600: #d03801;
+$tw-color-orange-700: #b43403;
+$tw-color-orange-800: #8a2c0d;
+$tw-color-orange-900: #73230d;
+
+$orange-lighter-50: #fff7ed;
+$orange-lighter-100: #fee3d1;
+$orange-lighter-200: #fed7b7;
+$orange-lighter-300: #fdb28d;
+
+$tw-color-green-50: #f0fdf4;
+$tw-color-green-100: #dcfce7;
+$tw-color-green-200: #bbf7d0;
+$tw-color-green-300: #86efac;
+$tw-color-green-400: #4ade80;
+$tw-color-green-500: #22c55e;
+$tw-color-green-600: #16a34a;
+$tw-color-green-700: #15803d;
+$tw-color-green-800: #166534;
+$tw-color-green-900: #14532d;
+$tw-color-lime-50: #f7fce9;
+$tw-color-lime-100: #ecfacd;
+$tw-color-lime-200: #d9f08d;
+$tw-color-lime-300: #b9e64b;
+$tw-color-lime-400: #99d319;
+$tw-color-lime-500: #7fba0a;
+$tw-color-lime-600: #65a30d;
+$tw-color-lime-700: #4c7d06;
+$tw-color-lime-800: #325e04;
+$tw-color-lime-900: #1a4003;
+
+$lime-lighter-50: #f9fbe7;
+$lime-lighter-100: #f0f7c1;
+$lime-lighter-200: #e1ee6d;
+$lime-lighter-300: #c3e122;
+
+$tw-color-blue-50: #eff6ff;
+$tw-color-blue-100: #dbeafe;
+$tw-color-blue-200: #bfdbfe;
+$tw-color-blue-300: #93c5fd;
+$tw-color-blue-400: #60a5fa;
+$tw-color-blue-500: #3b82f6;
+$tw-color-blue-600: #2563eb;
+$tw-color-blue-700: #1d4ed8;
+$tw-color-blue-800: #1e40af;
+$tw-color-blue-900: #1e3a8a;
+$tw-color-indigo-50: #eef2ff;
+$tw-color-indigo-100: #e0e7ff;
+$tw-color-indigo-200: #c7d2fe;
+$tw-color-indigo-300: #a5b4fc;
+$tw-color-indigo-400: #818cf8;
+$tw-color-indigo-500: #6366f1;
+$tw-color-indigo-600: #4f46e5;
+$tw-color-indigo-700: #4338ca;
+$tw-color-indigo-800: #3730a3;
+$tw-color-indigo-900: #312e81;
+$tw-color-purple-50: #f5f3ff;
+$tw-color-purple-100: #ede9fe;
+$tw-color-purple-200: #ddd6fe;
+$tw-color-purple-300: #c4b5fd;
+$tw-color-purple-400: #a78bfa;
+$tw-color-purple-500: #8b5cf6;
+$tw-color-purple-600: #7c3aed;
+$tw-color-purple-700: #6d28d9;
+$tw-color-purple-800: #5b21b6;
+$tw-color-purple-900: #4c1d95;
+$tw-color-pink-50: #fdf2f8;
+$tw-color-pink-100: #fce7f3;
+$tw-color-pink-200: #fbcfe8;
+$tw-color-pink-300: #f9a8d4;
+$tw-color-pink-400: #f472b6;
+$tw-color-pink-500: #ec4899;
+$tw-color-pink-600: #db2777;
+$tw-color-pink-700: #be185d;
+$tw-color-pink-800: #9d174d;
+$tw-color-pink-900: #831843;
+$tw-color-slate-50: #f8fafc;
+$tw-color-slate-100: #f1f5f9;
+$tw-color-slate-200: #e2e8f0;
+$tw-color-slate-300: #cbd5e1;
+$tw-color-slate-400: #94a3b8;
+$tw-color-slate-500: #64748b;
+$tw-color-slate-600: #475569;
+$tw-color-slate-700: #334155;
+$tw-color-slate-800: #1e293b;
+$tw-color-slate-900: #0f172a;
+
+// margin and paddings
+$tw-m-0: 0;
+$tw-m-1: 0.25rem;
+$tw-m-2: 0.5rem;
+$tw-m-3: 0.75rem;
+$tw-m-4: 1rem;
+$tw-m-5: 1.25rem;
+$tw-m-6: 1.5rem;
+$tw-m-7: 1.75rem;
+$tw-m-8: 2rem;
+$tw-m-9: 2.25rem;
+$tw-m-10: 2.5rem;
+$tw-m-11: 2.75rem;
+$tw-m-12: 3rem;
+$tw-m-14: 3.5rem;
+$tw-m-16: 4rem;
+$tw-m-20: 5rem;
+$tw-m-24: 6rem;
+$tw-m-28: 7rem;
+$tw-m-32: 8rem;
+$tw-m-36: 9rem;
+$tw-m-40: 10rem;
+$tw-m-44: 11rem;
+$tw-m-48: 12rem;
+$tw-m-52: 13rem;
+$tw-m-56: 14rem;
+$tw-m-60: 15rem;
+$tw-m-64: 16rem;
+$tw-m-72: 18rem;
+$tw-m-80: 20rem;
+
+$tw-p-0: 0;
+$tw-p-1: 0.25rem;
+$tw-p-2: 0.5rem;
+$tw-p-3: 0.75rem;
+$tw-p-4: 1rem;
+$tw-p-5: 1.25rem;
+$tw-p-6: 1.5rem;
+$tw-p-7: 1.75rem;
+$tw-p-8: 2rem;
+$tw-p-9: 2.25rem;
+$tw-p-10: 2.5rem;
+$tw-p-11: 2.75rem;
+$tw-p-12: 3rem;
+$tw-p-14: 3.5rem;
+$tw-p-16: 4rem;
+$tw-p-20: 5rem;
+$tw-p-24: 6rem;
+$tw-p-28: 7rem;
+$tw-p-32: 8rem;
+$tw-p-36: 9rem;
+$tw-p-40: 10rem;
+$tw-p-44: 11rem;
+$tw-p-48: 12rem;
+$tw-p-52: 13rem;
+$tw-p-56: 14rem;
+$tw-p-60: 15rem;
+$tw-p-64: 16rem;
+$tw-p-72: 18rem;
+$tw-p-80: 20rem;
+
+
+$tw-font-xs: 0.75rem;        // 12px
+$tw-font-sm: 0.875rem;       // 14px
+$tw-font-base: 1rem;         // 16px
+$tw-font-lg: 1.125rem;       // 18px
+$tw-font-xl: 1.25rem;        // 20px
+$tw-font-2xl: 1.5rem;        // 24px
+$tw-font-3xl: 1.875rem;      // 30px
+$tw-font-4xl: 2.25rem;       // 36px
+$tw-font-5xl: 3rem;          // 48px
+$tw-font-6xl: 3.75rem;       // 60px
+$tw-font-7xl: 4.5rem;        // 72px
+$tw-font-8xl: 6rem;          // 96px
+$tw-font-9xl: 8rem;          // 128px

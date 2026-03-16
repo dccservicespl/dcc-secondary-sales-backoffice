@@ -1,0 +1,19 @@
+@import "../../../../assets/layout/styles/app/variables";
+
+.download-card {
+}
+
+.card-content {
+    background-color: $tw-color-purple-50;
+    width: 100%;
+    border-radius: 6px;
+    &-heading {
+        font-size: $tw-font-xl;
+        color: $tw-color-gray-700;
+    }
+
+    &-desc {
+        font-size: $tw-font-sm;
+        color: $tw-color-gray-500;
+    }
+}

@@ -1,0 +1,81 @@
+@import "../../../../assets/layout/styles/app/variables";
+
+
+.card {
+    margin-bottom: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid $tw-color-slate-100;
+
+    &-text {
+
+        h3 {
+            font-size: $tw-font-xl;
+            margin-bottom: $tw-m-2;
+        }
+        p {
+
+            font-size: $tw-font-sm;
+            color: $tw-color-slate-500;
+            margin: 0;
+        }
+
+    }
+}
+
+.item-list-container {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    column-gap: 2rem;
+    row-gap: 2rem;
+}
+
+.item-card {
+    width: 250px;
+    min-height: 282px;
+
+    h4 {
+        font-weight: 600;
+        color: $tw-color-slate-700;
+        margin: 0;
+        padding: 0;
+    }
+
+    p {
+        margin: 0;
+        padding: 0;
+        color: $tw-color-slate-500;
+        font-size: 14px;
+    }
+
+    &:hover {
+        border: 1px solid $tw-color-purple-400;
+        box-shadow: 1px 2px 11px $tw-color-purple-200;
+        transition: all 0.1s ease-in-out;
+        transform: translateY(-5px);
+    }
+
+    &_selected {
+        border: 1px solid var(--orange-400);
+        box-shadow: 1px 2px 11px var(--orange-200);
+    }
+
+    &_label {
+        font-size: $tw-font-2xl;
+    }
+    .card-icon {
+        &:hover {
+            cursor: pointer;
+        }
+    }
+}
+
+.select-count {
+    color: $tw-color-slate-500;
+
+}

@@ -1,0 +1,250 @@
+<section class="" data-bs-backdrop="static">
+  <div class="header">
+    <div class="header-text">
+      <h3>BA Management</h3>
+      <p>View and manage BA.</p>
+    </div>
+  </div>
+  
+  <div class="mt-4 shadow-card content">
+    <div class="flex justify-content-between align-items-center">
+      <div class="flex justify-content-start align-items-center">
+        <div class="action-btn-tertiary">
+          <p-button label="Filter" icon="pi pi-filter" styleClass="" class="mr-2" (click)="op.toggle($event)"
+            *ngIf="(filterCount$ | async)! <= 0"></p-button>
+        </div>
+        <p-button label="Filter" icon="pi pi-filter" [badge]="(filterCount$ | async)!.toString()" styleClass=""
+          class="mr-2" (click)="op.toggle($event)" *ngIf="(filterCount$ | async)! > 0"></p-button>
+
+        <p-overlayPanel #op>
+          <ng-template pTemplate="content">
+            <div [formGroup]="filters">
+              <div class="flex-flex-column">
+                <div class="mt-4 flex flex-column">
+                  <label for="">BA Name/Code</label>
+                  <app-search-user-dropdown class="mt-2" [control]="filters.controls['fullName'] | formControl"
+                    placeholder="Search BA" class="mt-2" [userType]="4"></app-search-user-dropdown>
+                </div>
+                <div class="mt-4 flex flex-column">
+                  <label>Reporting Manager</label>
+                  <app-search-user-autocomplete [control]="filters.controls['reportingTo'] | formControl"
+                    placeholder="Search Reporting Manager" class="mt-2"></app-search-user-autocomplete>
+                </div>
+                <div class="mt-4 flex flex-column">
+                  <label for="">Outlet</label>
+                  <app-outlet-dropdown class="mt-2"
+                    [control]="filters.controls['outlet'] | formControl"></app-outlet-dropdown>
+                </div>
+
+                <div class="mt-4 flex flex-column">
+                  <label for="">Zone</label>
+                  <app-generic-master-dropdown [control]="filters.controls['companyZone'] | formControl"
+                    fieldType="zone" class="mt-2" placeholder="Choose Company Zone"></app-generic-master-dropdown>
+                </div>
+
+                <div class="mt-4 flex flex-column">
+                  <label for="">Product Division</label>
+                  <app-generic-master-dropdown [control]="filters.controls['divisionId'] | formControl"
+                    fieldType="division" placeholder="Choose Product Division"
+                    class="mt-2"></app-generic-master-dropdown>
+                </div>
+              </div>
+            </div>
+            <div class="mt-5 w-full">
+              <p-button label="Apply" class="mt-4 w-full" styleClass="w-full" (onClick)="applyFilters(op)"></p-button>
+            </div>
+          </ng-template>
+        </p-overlayPanel>
+
+        <div class="action-btn-tertiary">
+          <p-button label="" icon="pi pi-filter-slash" styleClass="action-btn-tertiary"
+            (onClick)="clearFilters()"></p-button>
+        </div>
+      </div>
+
+      <div class="flex justify-content-start align-items-center">
+        <!-- <div class="action-btn-tertiary">
+          <button
+            pButton
+            label="Export"
+            icon="pi pi-file-export"
+            (click)="op2.toggle($event)"
+          ></button>
+        </div> -->
+
+        <p-overlayPanel #op2>
+          <ng-template pTemplate="content">
+            <div [formGroup]="downloadFilter">
+              <div class="flex-flex-column">
+                <div class="mt-4 flex flex-column">
+                  <label for="">Division <span class="text-red-500">*</span></label>
+                  <app-generic-master-dropdown [control]="downloadFilter.controls['division'] | formControl"
+                    fieldType="division" class="mt-2" placeholder="Enter Division"></app-generic-master-dropdown>
+                </div>
+
+                <div class="mt-4 flex flex-column">
+                  <label for="">Zone</label>
+                  <app-generic-master-dropdown [control]="downloadFilter.controls['zone'] | formControl"
+                    fieldType="zone" class="mt-2" placeholder="Choose Company Zone"></app-generic-master-dropdown>
+                </div>
+
+
+              </div>
+            </div>
+            <div class="mt-5 w-full">
+              <p-button label="Download" icon="pi pi-download" class="mt-4 w-full" styleClass="w-full"
+                (onClick)="downloadTarget()" [disabled]="!downloadFilter.valid"></p-button>
+            </div>
+          </ng-template>
+        </p-overlayPanel>
+
+
+        <button pButton label="Add BA" icon="pi pi-plus-circle" [routerLink]="['add']" class="ml-4"></button>
+      </div>
+    </div>
+
+    <!-- <div class="mt-3 chips-section">
+
+            <p-chip *ngFor="let filter of $any(appliedFilters$|async) | keyvalue" class="mr-2">
+                <ng-container *ngIf="filter.value && filter.key !== 'formType'">
+                    <div class="p-2">{{filter.value}}</div>
+                    <div class="chip-cross-btn">
+                        <button pButton icon="pi pi-times-circle" styleClass="p-button-rounded"
+                            (click)="clearFilter(filter)"></button>
+                    </div>
+                </ng-container>
+            </p-chip>
+
+        </div> -->
+    <div class="mt-4 user-table">
+      <p-table [value]="(baList$ | async) || []" [tableStyle]="{ 'min-width': '50rem' }"
+        styleClass="p-datatable-striped">
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width: 20rem">Full Name</th>
+            <th>BA Code</th>
+            <th>Outlet</th>
+            <!-- <th>Outlet Code</th> -->
+            <!-- <th>Contact No.</th> -->
+            <th>Reporting Manager</th>
+            <th>Zone</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-user let-rowIdx="rowIndex">
+          <tr [@enter]="{ value: '', params: { delay: rowIdx * 100 } }">
+            <td>
+              <span class="link" [routerLink]="[user.id]">{{
+                user.fullName
+                }}</span>
+            </td>
+            <!-- <td>{{ user.userType }}</td> -->
+            <td>{{ user.username | splitStr : "@" : "first" }}</td>
+            <td>{{ user.outletName ? (user.outletName + " [" + user.outletCode + "]" ) : "" }}</td>
+
+            <!-- <td>{{ user.outletCode | splitStrVrtcl : "," }}</td> -->
+            <!-- <td>{{ user.phoneNo }}</td> -->
+            <td>{{ user.reportingToName || "" }}</td>
+            <td>{{ user.companyZoneName || "" }}</td>
+            <!-- <td>{{ user.city }}</td> -->
+            <td>
+              <p-tag severity="success" *ngIf="user.active">ACTIVE</p-tag>
+              <div class="tag-inactive">
+                <p-tag severity="danger" *ngIf="!user.active">INACTIVE</p-tag>
+              </div>
+            </td>
+            <td>
+              <div class="action-btn-bar">
+                <p-inputSwitch [ngModel]="user.active" (onChange)="toggleUserState($event, user)">
+                </p-inputSwitch>
+
+
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+
+      <div class="mt-2">
+        <p-paginator [rows]="(size$ | async)!" [totalRecords]="(recordCount$ | async)!"
+          (onPageChange)="paginate($event)" [showCurrentPageReport]="true"
+          currentPageReportTemplate="Showing {first} to {last} of {totalRecords} Records"
+          [rowsPerPageOptions]="[10, 20, 30]" [scrollLeft]="true">
+        </p-paginator>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal-overlay" *ngIf="_isShow$" [formGroup]="inactiveForm">
+  <p-dialog header="BA Left Date" [(visible)]="_isShow$" [style]="{ width: '25vw' }" [closable]="false"  [modal]="true">
+    <div class="flex py-2">
+      <div class="grid">
+        <div class="flex flex-wrap">
+          <div class="col-12 md:w-1/2 lg:w-1/2">
+            <label for="">Deactivation Date: <span class="text-red-500">*</span></label>
+            <div class="mt-2">
+              <p-calendar placeholder="Enter Date of Deactivation" formControlName="dateOfInactive"
+                dateFormat="dd-mm-yy" appendTo="body">
+              </p-calendar>
+            </div>
+            <div *ngIf="inactiveForm.get('dateOfInactive')?.invalid && inactiveForm.get('dateOfInactive')?.touched"
+              class="mt-3">
+              <div *ngIf="inactiveForm.get('dateOfInactive')?.hasError('required')" class="input-err">
+                <p-message severity="error" text="Date of Leave is required."> </p-message>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="col-12 md:w-1/2 lg:w-1/2 mt-4 md:mt-0 lg:mt-0">
+            <label for="">Comment</label>
+            <textarea pInputTextarea rows="5" cols="10" formControlName="comment" class="mt-2"></textarea>
+          </div>
+
+          <div class="col-12 md:col-12 lg:col-12">
+            <div class="flex align-items-end justify-content-end">
+              <div class="action-btn-tertiary">
+                <button pButton label="Cancel" class="action-btn-tertiary" (click)="onCancelClick()"></button>
+              </div>
+              <button pButton label="Submit" (click)="inActiveUserState()" [disabled]="!inactiveForm.valid"
+                class="ml-3"></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </p-dialog>
+</div>
+
+
+
+
+
+<div class="modal-overlay" *ngIf="_isView$" [formGroup]=" inactiveForm">
+  <p-dialog header="Warnning!" [(visible)]="_isView$" [style]="{ width: '50vw' }" [closable]="false"  [modal]="true">
+    <div class="flex py-2">
+      <div class="grid">
+
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
+          magna aliqua.
+          Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+          Excepteur sint occaecat
+          cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        </p>
+        <div class="col-12 md:col-12 lg:col-12">
+          <div class="flex align-items-end justify-content-end">
+            <div class="action-btn-tertiary">
+              <button pButton label="Cancel" class="action-btn-tertiary" (click)="onWarnningCancleClick()"></button>
+            </div>
+            <button pButton label="OK" (click)="onWarnningOkClick()" class="ml-3"></button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </p-dialog>
+</div>

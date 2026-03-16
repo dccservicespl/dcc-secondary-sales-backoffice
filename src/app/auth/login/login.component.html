@@ -1,0 +1,47 @@
+<div class="surface-ground flex align-items-center justify-content-center min-h-screen min-w-screen overflow-hidden">
+  <div class="flex flex-column align-items-center justify-content-center">
+    <!-- <img src="assets/layout/images/{{layoutService.config.colorScheme === 'light' ? 'logo-dark' : 'logo-white'}}.svg" alt="Sakai logo" class="mb-5 w-6rem flex-shrink-0">                 -->
+    <div
+      style="border-radius:12px; padding:0.3rem; background: linear-gradient(180deg, var(--primary-color) 10%, rgba(33, 150, 243, 0) 30%);">
+      <div class="w-full surface-card py-8 px-5 sm:px-8" style="
+                border-radius: 12px;
+                box-shadow: 1px 2px 25px var(--indigo-200);
+            ">
+        <div class="text-center mb-5">
+          <img src="assets/logo.png" alt="Image" height="50" class="mb-3">
+          <div class="text-900 text-3xl font-medium mb-3">Welcome!</div>
+          <span class="text-600 font-medium">Sign in to continue</span>
+        </div>
+
+        <p-messages key="auth-message-box"></p-messages>
+        <div [formGroup]="loginForm">
+          <label for="email1" class="block text-900 text-xl font-medium mb-2">Username</label>
+          <input id="email1" type="text" placeholder="Enter Username" pInputText class="w-full md:w-30rem "
+            style="padding:1rem" formControlName="username">
+          <div *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched" class="mt-3">
+            <div *ngIf="loginForm.get('username')?.hasError('required')" class="input-err">
+              <p-message severity="error" text="username is required."> </p-message>
+            </div>
+          </div>
+          <label for="password1" class="block text-900 font-medium text-xl mb-2 mt-5">Password</label>
+          <p-password id="password1" formControlName="password" placeholder="Password" [toggleMask]="true" styleClass=""
+            inputStyleClass="w-full p-3 md:w-30rem" [feedback]="false"></p-password>
+          <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="mt-3">
+            <div *ngIf="loginForm.get('password')?.hasError('required')" class="input-err">
+              <p-message severity="error" text="password is required."> </p-message>
+            </div>
+          </div>
+          <div class="flex align-items-center justify-content-between mb-3 gap-5 mt-5">
+            <div class="flex align-items-center">
+              <!-- <p-checkbox id="rememberme1" [binary]="true" styleClass="mr-2"></p-checkbox>
+                            <label for="rememberme1">Remember me</label> -->
+            </div>
+            <!-- <a class="font-medium no-underline ml-2 text-right cursor-pointer" style="color: var(--primary-color)">Forgot password?</a> -->
+          </div>
+          <button pButton pRipple label="Sign In" class="w-full p-3 text-xl" (click)="login()"
+            [disabled]="!loginForm.valid"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

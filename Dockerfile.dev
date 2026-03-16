@@ -1,0 +1,17 @@
+FROM node:20-alpine3.17
+ARG WORK_DIR=/app
+
+RUN mkdir ${WORK_DIR}
+WORKDIR ${WORK_DIR}
+ENV PATH=${WORK_DIR}/node_modules/.bin:$PATH
+
+RUN yarn add @angular/cli
+
+COPY package.json ${WORK_DIR}
+COPY yarn.lock ${WORK_DIR}
+RUN yarn install
+COPY . ${WORK_DIR}
+
+EXPOSE 3000
+
+CMD [ "ng", "serve", "--port", "3000", "--host", "0.0.0.0" ]

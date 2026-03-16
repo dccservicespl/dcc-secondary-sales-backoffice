@@ -1,0 +1,49 @@
+@import "../../../assets/layout/styles/app/variables";
+
+.content {
+    display: flex;
+    justify-content: flex-start;
+    // margin-top: $tw-m-6;
+}
+
+.filter-section {
+    // margin-top: $tw-m-6;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.filter-btn-section {
+    // margin-top: $tw-m-6;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.side-tree::ng-deep {
+    // border-right: 1px solid $tw-color-slate-200;
+    // padding-inline: $tw-p-2;
+    border-radius: 6px;
+    min-width: 350px;
+    .p-tree {
+        border: none;
+        background: none;
+        color: #475569;
+        padding: 0;
+        border-radius: 6px;
+        margin-left: -1.2rem;
+    }
+}
+
+.tree-body {
+    width: 100%;
+    border-left: 1px solid $tw-color-slate-200;
+    padding-left: $tw-p-4;
+}
+
+.card {
+    background: var(--surface-card);
+    border: none;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 1px 2px 25px $tw-color-slate-200 !important;
+    border-radius: 6px;
+}

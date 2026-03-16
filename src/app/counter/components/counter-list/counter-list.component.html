@@ -1,0 +1,281 @@
+<section class="">
+  <div class="header">
+    <div class="header-text">
+      <h3>Outlets</h3>
+      <p>View, manage and add outlets.</p>
+    </div>
+  </div>
+
+  <div class="mt-4 shadow-card content">
+    <div class="flex justify-content-between align-items-center">
+      <div class="flex justify-content-start align-items-center">
+        <div class="action-btn-tertiary">
+          <p-button
+            label="Filter"
+            icon="pi pi-filter"
+            styleClass=""
+            class="mr-2"
+            (click)="op.toggle($event)"
+            *ngIf="(filterCount$ | async) === 0"
+          ></p-button>
+        </div>
+
+        <p-button
+          label="Filter"
+          icon="pi pi-filter"
+          [badge]="(filterCount$ | async)!.toString()"
+          styleClass=""
+          class="mr-2"
+          (click)="op.toggle($event)"
+          *ngIf="(filterCount$ | async)! > 0"
+        ></p-button>
+
+        <p-overlayPanel #op>
+          <ng-template pTemplate="content">
+            <div [formGroup]="filters">
+              <div class="flex-flex-column">
+                <div class="flex flex-column">
+                  <label for="">Name</label>
+                  <input
+                    pInputText
+                    class="mt-2 w-full"
+                    placeholder="Enter Outlet Name"
+                    formControlName="outletName"
+                  />
+                </div>
+                <div class="mt-4 flex flex-column">
+                  <label for="">Code</label>
+                  <input
+                    pInputText
+                    class="mt-2 w-full"
+                    placeholder="Enter Outlet Code"
+                    formControlName="outletCode"
+                  />
+                </div>
+                <div class="mt-4 flex flex-column">
+                  <label for="">SO</label>
+                  <app-search-user-autocomplete
+                    [control]="filters.controls['so'] | formControl"
+                    [userType]="3"
+                    class="mt-2"
+                    placeholder="Search using SO Name"
+                  ></app-search-user-autocomplete>
+                </div>
+                <div class="mt-4 flex flex-column">
+                  <label for="">BA Name/Code</label>
+                  <app-search-user-dropdown
+                    class="mt-2"
+                    [control]="filters.controls['ba'] | formControl"
+                    placeholder="Search BA"
+                    class="mt-2"
+                    [userType]="4"
+                  ></app-search-user-dropdown>
+                </div>
+                <div class="mt-4 flex flex-column">
+                  <label for="">Outlet Channel</label>
+                  <p-dropdown
+                    class="mt-2 form-dropdown w-full"
+                    [options]="outletChannel"
+                    placeholder="Choose Outlet Channel"
+                    formControlName="outletChannel"
+                    optionLabel="channelName"
+                  ></p-dropdown>
+                </div>
+              </div>
+            </div>
+            <div class="mt-5 w-full">
+              <p-button
+                label="Apply"
+                class="mt-4 w-full"
+                styleClass="w-full"
+                (onClick)="applyFilters(op)"
+              ></p-button>
+            </div>
+          </ng-template>
+        </p-overlayPanel>
+
+        <div class="action-btn-tertiary">
+          <p-button
+            label=""
+            icon="pi pi-filter-slash"
+            styleClass="action-btn-tertiary"
+            (onClick)="clearFilters()"
+          ></p-button>
+        </div>
+      </div>
+
+      <div class="flex justify-content-start align-items-center">
+        <!-- <button pButton label="Add Beat Name" icon="pi pi-plus" class="ml-4"
+                    (click)="openAddBeatName()"></button> -->
+        <!-- <div class="">
+                    <button pButton label="Export" icon="pi pi-file-export"></button>
+                </div> -->
+        <button
+          pButton
+          label="Add Outlet"
+          icon="pi pi-plus-circle"
+          [routerLink]="['add']"
+          class="ml-4"
+        ></button>
+      </div>
+    </div>
+
+    <!-- <div class="mt-3 chips-section">
+
+            <p-chip *ngFor="let filter of selectedFilters" class="mr-2">
+                <div class="p-2">{{filter.value}}</div>
+                <div class="chip-cross-btn">
+                    <button pButton icon="pi pi-times-circle" styleClass="p-button-rounded"
+                        (click)="clearFilter(filter)"></button>
+                </div>
+            </p-chip>
+
+        </div> -->
+
+    <div class="mt-4 user-table">
+      <p-table
+        [value]="(outlets$ | async) || []"
+        [tableStyle]="{ 'min-width': '50rem' }"
+        styleClass="p-datatable-striped"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Outlet Name</th>
+            <th>Outlet Code</th>
+            <!-- <th>SO Name</th> -->
+            <th>BA Name</th>
+            <th>Market Name</th>
+            <th>Beat Name</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-counter let-i="rowIndex">
+          <tr [@enter]="{ value: '', params: { delay: i * 100 } }">
+            <!-- <td>
+              <span class="link" (click)="openOutletEditBox(counter.id)">{{
+                counter.outletName
+              }}</span>
+            </td> -->
+            <td>
+              <span class="link" [routerLink]="[counter.id]">{{
+                counter.outletName
+              }}</span>
+            </td>
+            <td>{{ counter.outletCode }}</td>
+            <!-- <td>{{ counter.soName || "-" }}</td> -->
+            <td>{{ counter.baName || "-" }}</td>
+            <td>{{ counter.market }}</td>
+            <td>{{ counter.beatName }}</td>
+            <td>
+              <p-tag severity="success" *ngIf="counter.active">ACTIVE</p-tag>
+              <div class="tag-inactive">
+                <p-tag severity="danger" *ngIf="!counter.active"
+                  >INACTIVE</p-tag
+                >
+              </div>
+            </td>
+            <td>
+              <div class="action-btn-bar">
+                <p-inputSwitch
+                  [ngModel]="counter.active"
+                  (onChange)="toggleOutletState($event, counter)"
+                ></p-inputSwitch>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+
+      <div class="table-paginator">
+        <div class="mt-2">
+          <p-paginator
+            [rows]="(size$ | async)!"
+            [totalRecords]="(recordCount$ | async)!"
+            (onPageChange)="paginate($event)"
+            [showCurrentPageReport]="true"
+            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} Records"
+            [rowsPerPageOptions]="[10, 20, 30]"
+            [scrollLeft]="true"
+          >
+          </p-paginator>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<p-dialog
+  header="Outlet Edit"
+  [(visible)]="_isShow$"
+  [style]="{ width: '40vw' }"
+>
+  <div class="flex py-2" [formGroup]="UpdateOutletForm">
+    <div class="grid" *ngIf="(_outletDetails$ | async)! as outlet">
+      <div class="col-12 md:col-6 lg:col-6">
+        <p class="summary-info_key">Outlet Name</p>
+        <p class="summary-info_value">{{ outlet.data.outletName }}</p>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-6">
+        <p class="summary-info_key">Outlet Code</p>
+        <p class="summary-info_value">{{ outlet.data.outletCode }}</p>
+      </div>
+      <div class="col-12 md:col-6 lg:col-6">
+        <p class="summary-info_key">Owner Name</p>
+        <p class="summary-info_value">{{ outlet.data.ownerFullName || "-" }}</p>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-6">
+        <p class="summary-info_key">City</p>
+        <p class="summary-info_value">{{ outlet.data.city || "-" }}</p>
+      </div>
+      <!-- <div class="col-12 md:col-6 lg:col-6">
+        <label for="">Beat Name</label>
+        <div class="mt-2">
+          <p-dropdown
+            [options]="(_allBeatList$ | async).data"
+            optionValue="id"
+            optionLabel="beatName"
+            formControlName="beat"
+          ></p-dropdown>
+        </div>
+      </div> -->
+      <div class="col-12 md:col-6 lg:col-6">
+        <label for="">Market Name</label>
+        <input class="mt-2" type="text" pInputText formControlName="market" />
+      </div>
+      <div class="col-12 md:col-6 lg:col-6">
+        <label for="">Latitude</label>
+        <input class="mt-2" type="text" pInputText formControlName="latitude" />
+      </div>
+      <div class="col-12 md:col-6 lg:col-6">
+        <label for="">Longitude</label>
+        <input
+          class="mt-2"
+          type="text"
+          pInputText
+          formControlName="longitude"
+        />
+      </div>
+      <div class="col-12 md:col-12 lg:col-12">
+        <div class="flex align-items-end justify-content-end">
+          <div class="action-btn-tertiary">
+            <button
+              pButton
+              label="Cancel"
+              class="action-btn-tertiary"
+              (click)="_isShow$ = false"
+            ></button>
+          </div>
+          <button
+            pButton
+            label="Update"
+            class="ml-3"
+            (click)="updateOutlet()"
+          ></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</p-dialog>

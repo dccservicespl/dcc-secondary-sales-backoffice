@@ -1,0 +1,215 @@
+<div class="header pb-3">
+  <div class="header-text">
+    <h3>{{ id === "add" ? "Add" : "Update" }} Distributor</h3>
+    <p>
+      {{ id === "add" ? "Add" : "Update" }} a Distributor providing relevant and
+      useful information.
+    </p>
+  </div>
+</div>
+
+<section class="mt-4 shadow-card" [formGroup]="distributorForm">
+  <div class="grid" [@enter]="{ value: '', params: { delay: 0 } }">
+    <div class="mt-4 col-12 lg:col-4 md:col-4 icon-section" style="width: 18%">
+      <div class="context-icon">
+        <svg
+          width="18"
+          height="24"
+          viewBox="0 0 64 64"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M13.333 25.3333C13.333 18.7059 18.7056 13.3333 25.333 13.3333C31.9605 13.3333 37.333 18.7059 37.333 25.3333C37.333 31.9608 31.9605 37.3333 25.333 37.3333C18.7056 37.3333 13.333 31.9608 13.333 25.3333Z"
+            fill="#818CF8"
+          />
+          <path
+            d="M38.3131 32.1685C38.1918 32.3984 38.2432 32.6851 38.452 32.8397C40.003 33.9877 41.9222 34.6667 43.9998 34.6667C49.1545 34.6667 53.3331 30.488 53.3331 25.3333C53.3331 20.1787 49.1545 16 43.9998 16C41.9222 16 40.003 16.6789 38.452 17.827C38.2432 17.9817 38.1918 18.2682 38.3131 18.4981C39.3902 20.5392 39.9998 22.8651 39.9998 25.3333C39.9998 27.8016 39.3902 30.1275 38.3131 32.1685Z"
+            fill="#818CF8"
+          />
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M12.3762 41.8648C15.6625 40.4384 19.9744 40 25.333 40C30.6964 40 35.0113 40.4392 38.2988 41.8688C41.8798 43.4259 44.0564 46.0781 45.1972 49.8229C45.7318 51.5781 44.4134 53.3333 42.5966 53.3333H8.07453C6.25555 53.3333 4.93437 51.5755 5.47069 49.8171C6.61301 46.0717 8.79285 43.4203 12.3762 41.8648Z"
+            fill="#818CF8"
+          />
+          <path
+            d="M39.5158 37.4304C38.4118 37.4989 38.347 38.9821 39.3614 39.4232C42.1411 40.632 44.2342 42.4115 45.7353 44.6827C46.967 46.5464 48.8798 48 51.1137 48H55.8619C57.7478 48 59.1238 46.1261 58.4604 44.2955C58.4222 44.1901 58.3825 44.0856 58.3414 43.9819C57.4283 41.6763 55.8633 39.9789 53.5459 38.8971C51.3702 37.8813 48.6465 37.4621 45.4377 37.3355L45.3849 37.3333H45.3324C43.4422 37.3333 41.4681 37.3091 39.5158 37.4304Z"
+            fill="#818CF8"
+          />
+        </svg>
+      </div>
+    </div>
+    <div class="mt-4 col-12 lg:col-8 md:col-8">
+      <div class="form-header">
+        <h3>Personal Information</h3>
+        <p>Enter Distributor personal information.</p>
+      </div>
+
+      <div class="mt-4 grid form-container">
+        <div class="col-8 flex flex-column">
+          <label for="">Full Name <span class="text-red-500">*</span></label>
+          <input
+            pInputText
+            class="mt-2"
+            placeholder="Enter Full Name"
+            formControlName="distributorName"
+            maxlength="230"
+          />
+          <!-- <div *ngIf="userForm.get('fullName')?.invalid && userForm.get('fullName')?.touched" class="mt-3">
+                        <div *ngIf="userForm.get('fullName')?.hasError('required')" class="input-err">
+                            <p-message severity="error" text="Full Name is required."> </p-message>
+                        </div>
+                    </div> -->
+        </div>
+        <div class="col-12 md:col-4 flex flex-column">
+          <label for="">Contact Number </label>
+          <p-inputNumber
+            class="mt-2"
+            placeholder="Enter 10 digit Contact No"
+            [maxlength]="10"
+            [minlength]="10"
+            [useGrouping]="false"
+            formControlName="contactNumber"
+          >
+          </p-inputNumber>
+          <!-- <div *ngIf="userForm.get('contactNumber')?.invalid && userForm.get('contactNumber')?.touched"
+                        class="mt-3">
+                        <div *ngIf="userForm.get('contactNumber')?.hasError('required')" class="input-err">
+                            <p-message severity="error" text="Contact Number is required."> </p-message>
+                        </div>
+                        <div *ngIf="userForm.get('contactNumber')?.hasError('minlength')" class="input-err">
+                            <p-message severity="error" text="Contact Number should be of length 10."> </p-message>
+                        </div>
+                    </div> -->
+        </div>
+
+        <div class="col-8 flex flex-column">
+          <label for="">Address <span class="text-red-500">*</span></label>
+          <input
+            pInputText
+            class="mt-2"
+            placeholder="Enter Your Address"
+            formControlName="address"
+          />
+        </div>
+
+        <div class="col-12 md:col-4 flex flex-column">
+          <label for="">Region <span class="text-red-500">*</span></label>
+          <!-- <p-autoComplete class="mt-2 form-dropdown" placeholder="Choose Region">
+                    </p-autoComplete> -->
+          <app-region-autocomplete
+            [control]="distributorForm.controls['region'] | formControl"
+            label="Region"
+            class="mt-2"
+          ></app-region-autocomplete>
+          <!-- <div *ngIf="userForm.get('state')?.invalid && userForm.get('state')?.touched" class="mt-3">
+                        <div *ngIf="userForm.get('state')?.hasError('required')" class="input-err">
+                            <p-message severity="error" text="Region is required."> </p-message>
+                        </div>
+                    </div> -->
+        </div>
+
+        <div class="col-12 md:col-4 flex flex-column">
+          <label for="">Zone <span class="text-red-500">*</span></label>
+          <app-generic-master-dropdown
+            [control]="distributorForm.controls['companyZone'] | formControl"
+            fieldType="zone"
+            placeholder="Choose Company Zone"
+            class="mt-2"
+          ></app-generic-master-dropdown>
+        </div>
+
+        <div class="col-12 md:col-4 flex flex-column">
+          <label for="">Pincode </label>
+          <input
+            pInputText
+            class="mt-2"
+            placeholder="Enter Your Pin code"
+            formControlName="pinCode"
+            maxlength="6"
+          />
+        </div>
+
+        <div class="col-12 md:col-4 flex flex-column">
+          <label for="">Pan No</label>
+          <input
+            pInputText
+            class="mt-2"
+            placeholder="Enter 10 digit Pan No"
+            formControlName="pan"
+            maxlength="10"
+          />
+        </div>
+
+        <div class="col-12 md:col-4 flex flex-column">
+          <label for="">Stockist</label>
+          <input
+            pInputText
+            class="mt-2"
+            placeholder="Enter Your Stockist"
+            formControlName="stockist"
+          />
+        </div>
+        <div class="col-12 md:col-4 flex flex-column">
+          <label for="">Credit Duration</label>
+          <input
+            pInputText
+            class="mt-2"
+            placeholder="Enter Your Day"
+            formControlName="creditDu"
+          />
+        </div>
+        <div class="col-12 md:col-4 flex flex-column">
+          <label for="">GSTIN</label>
+          <input
+            pInputText
+            class="mt-2"
+            placeholder="Enter 15 digit GSTIN"
+            formControlName="gstin"
+            maxlength="15"
+          />
+        </div>
+        <div class="col-12 md:col-4 flex flex-column">
+          <label for="">Designation</label>
+          <app-priority-usertype-dropdown
+            [control]="distributorForm.controls['userType'] | formControl"
+            [priority]="_selectedUserPriority"
+            (value)="handlePriorUserSelection($event)"
+            class="mt-2"
+            placeholder="Choose Designation"
+          ></app-priority-usertype-dropdown>
+        </div>
+        <div class="col-12 md:col-4 flex flex-column">
+          <label for="">Associate <span class="text-red-500">*</span></label>
+          <app-search-user-dropdown
+            [control]="distributorForm.controls['userId'] | formControl"
+            placeholder="Search Reporing Manager"
+            [userType]="+(this._selectedPriorUserType || 0)"
+            class="mt-2"
+          ></app-search-user-dropdown>
+          <!-- <div *ngIf="userForm.get('reportingTo')?.invalid && userForm.get('reportingTo')?.touched"
+                        class="mt-3">
+                        <div *ngIf="userForm.get('reportingTo')?.hasError('required')" class="input-err">
+                            <p-message severity="error" text="Employee Type is required."> </p-message>
+                        </div>
+                    </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mt-4 flex justify-content-center align-items-center">
+    <div class="action-btn-tertiary">
+      <button pButton class="" label="Back" routerLink="../"></button>
+    </div>
+    <button
+      pButton
+      class="ml-4"
+      [label]="id === 'add' ? 'Save' : 'Update'"
+      (click)="saveOrUpdate()"
+      [disabled]="!distributorForm.valid"
+    ></button>
+  </div>
+</section>

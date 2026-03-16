@@ -1,0 +1,37 @@
+@import "../../../../assets/layout/styles/app/variables";
+.salePurchaseAmount {
+    font-size: 16px;
+    font-weight: 700;
+    color: $tw-color-slate-800;
+}
+
+.activity {
+    &-header {
+        text-align: left;
+        h4 {
+            font-size: $tw-font-lg;
+        }
+        p {
+            color: $tw-color-slate-500;
+        }
+    }
+
+    &-container {
+        &_header {
+            padding-bottom: $tw-p-6;
+        }
+    }
+
+    &_header {
+        border-bottom: 1px solid $tw-color-slate-300;
+        padding-bottom: 0.5rem;
+    }
+}
+
+.selfie {
+    img {
+        object-fit: cover;
+        box-shadow: 0px 1px 15px $tw-color-slate-300;
+        border-radius: 6px;
+    }
+}

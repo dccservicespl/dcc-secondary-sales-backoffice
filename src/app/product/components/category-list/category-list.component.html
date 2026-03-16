@@ -1,0 +1,107 @@
+<div class="header pb-3">
+    <div class="header-text">
+        <h3>Categories</h3>
+        <p>Total 25 Categories are listed.</p>
+    </div>
+    <div class="action-section">
+        <p-button label="Add Category" class="mr-2" styleClass="action-btn-primary" icon="pi pi-plus-circle"
+            (onClick)="showAddDialog()"></p-button>
+
+    </div>
+</div>
+
+<div class="">
+    <div class="mt-4 item-list-container ">
+
+        <div class="relative card item-card" *ngFor="let category of (_categories$ | async); let i = index"
+            [@enter]="{value: '', params: {delay: i * 100}}">
+            <div class="card-icon-container absolute ">
+                <p-button icon="pi pi-pencil" styleClass=" p-button-link " class="card-action-btn"
+                    (onClick)="showAddDialog()"></p-button>
+                <p-button icon="pi pi-trash" styleClass=" p-button-link " class="card-action-btn"
+                    (onClick)="showDeleteConfirmation()"></p-button>
+            </div>
+            <div>
+                <div class="text-center card-icon" [routerLink]="[category.data.url]" (click)="onCardClick(category)">
+                    <svg width="150" height="150" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M566.667 333.333H633.333C700 333.333 733.333 300 733.333 233.333V166.667C733.333 100 700 66.6667 633.333 66.6667H566.667C500 66.6667 466.667 100 466.667 166.667V233.333C466.667 300 500 333.333 566.667 333.333Z"
+                            stroke="#94A3B8" stroke-width="50" stroke-miterlimit="10" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path
+                            d="M166.667 733.333H233.333C300 733.333 333.333 700 333.333 633.333V566.667C333.333 500 300 466.667 233.333 466.667H166.667C99.9998 466.667 66.6665 500 66.6665 566.667V633.333C66.6665 700 99.9998 733.333 166.667 733.333Z"
+                            stroke="#E2E8F0" stroke-width="50" stroke-miterlimit="10" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path
+                            d="M200 333.333C273.638 333.333 333.333 273.638 333.333 200C333.333 126.362 273.638 66.6667 200 66.6667C126.362 66.6667 66.6665 126.362 66.6665 200C66.6665 273.638 126.362 333.333 200 333.333Z"
+                            stroke="#E2E8F0" stroke-width="50" stroke-miterlimit="10" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path
+                            d="M600 733.333C673.636 733.333 733.333 673.637 733.333 600C733.333 526.363 673.636 466.667 600 466.667C526.363 466.667 466.667 526.363 466.667 600C466.667 673.637 526.363 733.333 600 733.333Z"
+                            stroke="#94A3B8" stroke-width="50" stroke-miterlimit="10" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h4 class="mt-2 item-card_label ">
+                    {{category.label}}
+                </h4>
+
+                <div class="mt-2 flex align-items-center">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7.99999 2.56666L9.76665 5.33332H6.19999L7.99999 2.56666ZM7.99999 0.666657C7.88546 0.671572 7.77389 0.704539 7.67509 0.76266C7.57628 0.820781 7.49326 0.902278 7.43332 0.999991L4.39999 5.66666C4.3498 5.77061 4.32373 5.88456 4.32373 5.99999C4.32373 6.11543 4.3498 6.22937 4.39999 6.33332C4.45489 6.43543 4.53676 6.5205 4.63668 6.57928C4.7366 6.63806 4.85074 6.66828 4.96665 6.66666H11C11.1145 6.66174 11.2261 6.62878 11.3249 6.57066C11.4237 6.51253 11.5067 6.43104 11.5667 6.33332C11.6326 6.23466 11.6678 6.11866 11.6678 5.99999C11.6678 5.88133 11.6326 5.76533 11.5667 5.66666L8.56665 0.999991C8.51175 0.897889 8.42988 0.812814 8.32996 0.754037C8.23004 0.69526 8.1159 0.665036 7.99999 0.666657Z"
+                            fill="#A78BFA" />
+                        <path
+                            d="M14.3333 14.3333H9.66667C9.48986 14.3333 9.32029 14.2631 9.19526 14.1381C9.07024 14.0131 9 13.8435 9 13.6667V9.00001C9 8.8232 9.07024 8.65363 9.19526 8.52861C9.32029 8.40358 9.48986 8.33334 9.66667 8.33334H14.3333C14.5101 8.33334 14.6797 8.40358 14.8047 8.52861C14.9298 8.65363 15 8.8232 15 9.00001V13.6667C15 13.8435 14.9298 14.0131 14.8047 14.1381C14.6797 14.2631 14.5101 14.3333 14.3333 14.3333ZM10.3333 13H13.6667V9.66668H10.3333V13Z"
+                            fill="#A78BFA" />
+                        <path
+                            d="M4.33333 9.33333C4.7289 9.33333 5.11558 9.45063 5.44448 9.67039C5.77337 9.89016 6.02972 10.2025 6.18109 10.568C6.33247 10.9334 6.37208 11.3356 6.29491 11.7235C6.21773 12.1115 6.02725 12.4678 5.74755 12.7475C5.46784 13.0273 5.11148 13.2177 4.72352 13.2949C4.33555 13.3721 3.93342 13.3325 3.56797 13.1811C3.20252 13.0297 2.89016 12.7734 2.6704 12.4445C2.45063 12.1156 2.33333 11.7289 2.33333 11.3333C2.33333 10.8029 2.54405 10.2942 2.91912 9.91912C3.29419 9.54405 3.8029 9.33333 4.33333 9.33333ZM4.33333 8C3.67406 8 3.0296 8.1955 2.48143 8.56177C1.93327 8.92804 1.50603 9.44863 1.25374 10.0577C1.00144 10.6668 0.935433 11.337 1.06405 11.9836C1.19267 12.6302 1.51014 13.2242 1.97631 13.6904C2.44249 14.1565 3.03643 14.474 3.68303 14.6026C4.32964 14.7312 4.99986 14.6652 5.60895 14.4129C6.21803 14.1606 6.73863 13.7334 7.1049 13.1852C7.47117 12.6371 7.66667 11.9926 7.66667 11.3333C7.66667 10.8956 7.58045 10.4621 7.41293 10.0577C7.24542 9.6533 6.99989 9.28584 6.69036 8.97631C6.38083 8.66678 6.01336 8.42125 5.60895 8.25373C5.20453 8.08622 4.77107 8 4.33333 8Z"
+                            fill="#A78BFA" />
+                    </svg>
+
+
+                    <p class="ml-2 mt-2 pb-2">
+                        Includes 6 Subcategories.
+                    </p>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+
+<p-dialog header="Add Category" [(visible)]="_addDialogVisible" [modal]="true" [breakpoints]="{ '960px': '55vw' }"
+    [style]="{ width: '25vw' }" [draggable]="false" [resizable]="false">
+
+    <div class="flex flex-column">
+        <label for="">Category Name</label>
+        <div class="add-input">
+            <input class="mt-2 " type="text" pInputText>
+        </div>
+    </div>
+
+    <div class="mt-4 flex justify-content-end">
+
+        <div class="action-btn-tertiary">
+            <button pButton label="Cancel" class="action-btn-tertiary" (click)="hideAddDialog()"></button>
+        </div>
+        <button pButton label="Save" class="ml-3"></button>
+    </div>
+</p-dialog>
+
+<p-confirmDialog #cd [style]="{width: '25vw'}" [breakpoints]="{ '960px': '55vw' }"
+    styleClass="destructive-confirm-dialog">
+    <ng-template pTemplate="header">
+        <h3>Delete</h3>
+    </ng-template>
+    <ng-template pTemplate="footer">
+        <div class="flex justify-content-end align-items-center">
+            <div class="action-btn-tertiary">
+                <button type="button" pButton label="Cancel" (click)="cd.reject()"></button>
+            </div>
+            <button type="button" pButton label="Delete" (click)="cd.accept()" class="p-button-danger"></button>
+        </div>
+    </ng-template>
+</p-confirmDialog>

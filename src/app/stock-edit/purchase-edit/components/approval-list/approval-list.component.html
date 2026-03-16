@@ -1,0 +1,142 @@
+<section class="">
+
+    <div class="header">
+        <div class="header-text">
+            <h3>Purchase Edit Approvals</h3>
+            <p>View, audit and approve Purchase Edits.</p>
+        </div>
+    </div>
+
+
+
+    <div class="mt-4 shadow-card content">
+        <div class="flex justify-content-between align-items-center">
+            <div class="flex justify-content-start align-items-center">
+                <div class="action-btn-tertiary">
+                    <p-button label="Filter" icon="pi pi-filter" styleClass="" class="mr-2" (click)="op.toggle($event)"
+                        *ngIf="(filterCount$| async) === 0"></p-button>
+
+                </div>
+                <p-button label="Filter" icon="pi pi-filter" [badge]="(filterCount$ | async)?.toString() || '0'"
+                    styleClass="" class="mr-2" (click)="op.toggle($event)"
+                    *ngIf="((filterCount$ | async) || 0) > 0"></p-button>
+
+
+                <p-overlayPanel #op>
+                    <ng-template pTemplate="content">
+                        <div [formGroup]="filters">
+                            <div class="flex-flex-column">
+                                <div class="flex flex-column">
+                                    <label for="">Request Date Range</label>
+                                    <p-calendar formControlName="rqstDate" dateFormat="dd-mm-yy"
+                                        placeholder="Choose Request Date" class="mt-2"></p-calendar>
+                                </div>
+                                <div class="mt-4 flex flex-column">
+                                    <label for="">Outlet</label>
+                                    <app-outlet-dropdown [control]="filters.controls['outlet'] | formControl"
+                                        class="mt-2"></app-outlet-dropdown>
+                                </div>
+                                <div class="mt-4 flex flex-column">
+                                    <label for="">BA Name/Code </label>
+                                    <app-search-user-dropdown [control]="filters.controls['userId'] | formControl"
+                                        placeholder="Search BA" class="mt-2" [userType]="4"></app-search-user-dropdown>
+                                </div>
+                                <div class="mt-4 flex flex-column">
+                                    <label for="">Approval Status </label>
+                                    <p-multiSelect [options]="possibleStockStaus" class="mt-2"
+                                        formControlName="stockStatus" placeholder="Choose Approval Status">
+                                    </p-multiSelect>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-5 w-full">
+                            <p-button label="Apply" class="mt-4 w-full" styleClass="w-full"
+                                (click)="applyFilters(op)"></p-button>
+                        </div>
+                    </ng-template>
+                </p-overlayPanel>
+
+                <div class="action-btn-tertiary">
+                    <p-button label="" icon="pi pi-filter-slash" styleClass="action-btn-tertiary"
+                        (click)=" clearFilters()"></p-button>
+                </div>
+            </div>
+
+            <!-- <div class="flex justify-content-start align-items-center">
+
+                <div class="">
+                    <button pButton label="Export" icon="pi pi-file-export"></button>
+                </div>
+            </div> -->
+        </div>
+        <div class="mt-3 chips-section">
+
+            <!-- <p-chip *ngFor="let filter of selectedFilters" class="mr-2">
+                <div class="p-2">{{filter.value}}</div>
+                <div class="chip-cross-btn">
+                    <button pButton icon="pi pi-times-circle" styleClass="p-button-rounded"
+                        (click)="clearFilter(filter)"></button>
+                </div>
+            </p-chip> -->
+
+        </div>
+        <div class="mt-4 user-table">
+            <p-table [value]="(stockList$ | async) || []" [tableStyle]="{ 'min-width': '50rem' }">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th>Date</th>
+                        <th>Invoice No</th>
+                        <th>BA Name</th>
+                        <th>Transaction Date</th>
+                        <th>Outlet</th>
+                        <th>Previous Amount</th>
+                        <th></th>
+                        <th>Updated Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-stock let-rowIdx="rowIndex">
+                    <tr [@enter]="{value: '', params: {delay: rowIdx* 100}}"
+                        [ngClass]="{'mismatched-row': stock.totalAmountOfItem !== stock.totalAmountOfItemUpdated}">
+                        <td><span class="link" [routerLink]="[stock.id]">{{ stock.updatedOn | date }}</span></td>
+                        <td>{{ stock.invoiceNo }}</td>
+                        <td>{{ stock.userId?.fullName}}</td>
+                        <td>{{ stock.transactionDate | date }}</td>
+                        <td>{{ stock.outlet?.outletName + " [" + stock.outlet?.outletCode + "]"}}</td>
+                        <td class="text-center font-bold">{{stock.totalAmountOfItem | currency: "INR"}}</td>
+                        <td><i class="pi pi-arrow-right"
+                                [ngClass]="{'mismatched-arrow': stock.totalAmountOfItem !== stock.totalAmountOfItemUpdated}"
+                                style=""></i></td>
+                        <td class="text-center font-bold">{{stock.totalAmountOfItemUpdated | currency: "INR"}}</td>
+                        <td>
+                            <!-- <p-tag severity="success" *ngIf="stock.stockStatus === 'SO-APPROVED'">SO APPROVED</p-tag> -->
+                            <p-tag severity="success" *ngIf="stock.stockStatus === 'Admin Approved'">Admin
+                                Approved</p-tag>
+                            <p-tag severity="success" *ngIf="stock.stockStatus === 'First Level Approved'">First Level
+                                Approved</p-tag>
+                            <p-tag severity="warning" *ngIf="stock.stockStatus === 'Edit'">
+                                PENDING</p-tag>
+                            <p-tag severity="warning" *ngIf="stock.stockStatus === 'BDE Approved'">
+                                BDE Approved</p-tag>
+                            <p-tag severity="danger" *ngIf="stock.stockStatus === 'Admin Rejected'">Admin
+                                Rejected</p-tag>
+                            <p-tag severity="danger" *ngIf="stock.stockStatus === 'BDE Rejected'">
+                               BDE Rejected</p-tag>
+                            <p-tag severity="danger" *ngIf="stock.stockStatus === 'First Level Rejected'">First Level
+                                Rejected</p-tag>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+
+            <div class="table-paginator">
+
+                <p-paginator [rows]="(size$ | async)!" [totalRecords]="(recordCount$ | async)!"
+                    (onPageChange)="paginate($event)" [showCurrentPageReport]="true"
+                    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} Records"
+                    [rowsPerPageOptions]="[10,20,30]" [scrollLeft]="true">
+                </p-paginator>
+            </div>
+        </div>
+    </div>
+</section>

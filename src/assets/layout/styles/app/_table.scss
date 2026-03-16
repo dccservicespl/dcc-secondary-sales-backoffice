@@ -1,0 +1,32 @@
+.p-datatable>.p-datatable-wrapper {
+    overflow: auto;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+
+.p-datatable .p-datatable-thead>tr>th {
+    text-align: left;
+    padding: 1rem;
+    border: 1px solid #f1f5f9;
+    border-width: 0 0 1px 0;
+    font-weight: 500;
+    color: #475569;
+    background: #f1f5f9;
+    transition: box-shadow .2s;
+}
+
+
+  .p-datatable .p-datatable-tbody>tr>td {
+    text-align: left;
+    border: 1px solid #dee2e6;
+    border-width: 0 0 1px 0;
+    padding:  1.2rem;
+}
+
+  .p-datatable.p-datatable-striped .p-datatable-tbody>tr:nth-child(even) {
+    background: rgba(215,225,231,.168627451);
+}
+
+.p-datatable .p-datatable-tbody>tr:last-child>td {
+    border: none;
+}

@@ -1,0 +1,142 @@
+<h4><span class="font-bold">{{(reportType || "") | camel}}</span> Report</h4>
+<div class="mt-5 card">
+    <p-overlayPanel #ex>
+        <ng-template pTemplate="content">
+            <div [formGroup]="downloadForm" class="flex flex-column " *ngIf="reportType?.toString() !== 'SALE_PURCHASE'">
+                <div class="flex flex-column mt-3"
+                    *ngIf="(reportType !== 'USER') && (reportType !== 'DISTRIBUTOR') && reportType !== 'OUTLET'">
+                    <label for="">Month<span class="text-red-500 ">*</span></label>
+                    <p-calendar class=" w-full" view="month" dateFormat="yy-mm" placeholder="Select Month"
+                        formControlName="yearMonth"></p-calendar>
+                </div>
+                <div class=" flex-flex-column mt-3">
+                    <label for="" class="">Zone<span class="text-red-500 ">*</span></label>
+                    <app-generic-master-dropdown class="mt-2" [control]="downloadForm.controls['zone'] | formControl"
+                        fieldType="zone" placeholder="Select zone">
+                    </app-generic-master-dropdown>
+                </div>
+                <div class=" flex-flex-column mt-3"
+                *ngIf="(reportType == 'COUNTER_STOCK')">
+                    <label for="" class="">Status<span class="text-red-500 ">*</span></label>
+                    <p-dropdown
+                        class="mt-2"
+                        [options]="activeOptions"
+                        formControlName="status"
+                        placeholder="Select Status"
+                        optionLabel="label"
+                        optionValue="value">
+                    </p-dropdown>
+                </div>
+
+                <div class="mt-4">
+                    <button pButton class="w-full" label="Generate" (click)="trigger(ex)"
+                        [disabled]="!downloadForm.valid"></button>
+                </div>
+            </div>
+            <div [formGroup]="exportForm" class="flex flex-column " *ngIf="reportType?.toString() === 'SALE_PURCHASE'">
+                <div class="flex-flex-column">
+                    <div class="flex flex-column">
+                        <label for="">Activity<span class="text-red-500 ">*</span></label>
+                        <p-dropdown [options]="reportService.activities" placeholder="Choose an activity"
+                            formControlName="activity"></p-dropdown>
+                    </div>
+                    <div class="mt-3 flex-flex-column">
+                        <label for="">Zone<span class="text-red-500 ">*</span></label>
+                        <app-generic-master-dropdown [control]="exportForm.controls['zone'] | formControl" fieldType="zone"
+                            placeholder="Select zone">
+                        </app-generic-master-dropdown>
+                    </div>
+                    <div class="mt-4 flex flex-column">
+                        <label for="">From Date <span class="text-red-500 ">*</span></label>
+                        <p-calendar class="mt-2 w-full" placeholder="Choose From Date" formControlName="fromDate"
+                            dateFormat="dd/mm/yy"></p-calendar>
+                    </div>
+                    <div class="mt-4 flex flex-column">
+                        <label for="">To Date <span class="text-red-500 ">*</span></label>
+                        <p-calendar class="mt-2 w-full" placeholder="Choose To Date" formControlName="toDate"
+                            dateFormat="dd/mm/yy"></p-calendar>
+                    </div>
+                    <div class="mt-4 flex flex-column">
+                        <label for="">Outlet</label>
+                        <app-outlet-dropdown class="mt-2 w-full"
+                            [control]="exportForm.controls['outlet'] | formControl"></app-outlet-dropdown>
+                    </div>
+                    <!-- <div class="mt-5 w-full">
+                        <p-button label="Apply" class="mt-4 w-full" styleClass="w-full" (click)="export(ex)"
+                            [disabled]="!exportForm.valid" label="Export"></p-button>
+                    </div> -->
+                    <div class="mt-4">
+                        <button pButton class="w-full" label="Generate" (click)="triggerSalePurchase(ex)"
+                            [disabled]="!exportForm.valid"></button>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </p-overlayPanel>
+    <div [formGroup]="downloadForm" class="flex justify-content-center align-items-center">
+
+    </div>
+    <div class="flex justify-content-between">
+        <div class="action-btn-tertiary">
+            <button pButton label="" icon="pi pi-refresh" (click)="triggerSearch()"></button>
+        </div>
+        <div>
+            <button pButton label="Start Generation" (click)="ex.toggle($event)"></button>
+        </div>
+    </div>
+    <div>
+        <div class="mt-4 user-table">
+            <p-table [value]="results" [tableStyle]="{ 'min-width': '50rem' }" styleClass="p-datatable-striped">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th>ID</th>
+                        <th>Report Type</th>
+                        <th>Year Month</th>
+                        <th>Zone</th>
+                        <th>Generated At</th>
+                        <th>Action</th>
+
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-report let-rowIdx="rowIndex">
+                    <tr [@enter]="{value: '', params: {delay: rowIdx* 100}}">
+                        <td><span class="link">{{ report.id }}</span>
+                        </td>
+                        <td>{{report.reportType}}</td>
+                        <td>{{report.yearMonth || "N/A" }}</td>
+                        <td>{{report.zone?.fieldName }}</td>
+                        <td>{{report.updateAt | moment: 'MMMM Do YYYY, h:mm:ss a' : 'Asia/Kolkata' }}</td>
+                        <td>
+                            <p-button label="Generating" *ngIf="report?.generationStatus === 'GENERATING'"
+                                [loading]="true" severity="warning"></p-button>
+                            <div class="action-btn-secondary">
+
+                                <p-button label="Download" *ngIf="report?.generationStatus === 'GENERATED'"
+                                    (onClick)="download(report.fileUrl)" icon="pi pi-download"></p-button>
+
+                            </div>
+                            <p-button label="Failed" *ngIf="report?.generationStatus === 'FAILED'" severity="danger"
+                                [disabled]="true"></p-button>
+                        </td>
+
+                        <td>
+                            <!-- <div class="action-btn-bar">
+                                <p-inputSwitch [ngModel]="product.active"
+                                    (onChange)="toggleState($event, product)"></p-inputSwitch>
+                            </div> -->
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+
+            <!-- <div class="mt-2">
+                <p-paginator [rows]="(size$ | async)!" [totalRecords]="(recordCount$ | async)!"
+                    (onPageChange)="paginate($event)" [showCurrentPageReport]="true"
+                    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} Records"
+                    [rowsPerPageOptions]="[10,20,30]" [scrollLeft]="true">
+                </p-paginator>
+            </div> -->
+
+        </div>
+    </div>
+</div>

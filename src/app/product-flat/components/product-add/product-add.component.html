@@ -1,0 +1,126 @@
+<form [formGroup]="productForm" class="">
+    <div class="grid" [@video-enter]>
+        <div class="mt-4 col-12 lg:col-2 md:col-2 icon-section align-items-center">
+            <div class="context-icon">
+                <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M32.0002 5.33333C26.726 5.33333 21.5703 6.8973 17.185 9.82747C12.7997 12.7576 9.38172 16.9224 7.36339 21.7951C5.34505 26.6678 4.81696 32.0296 5.8459 37.2024C6.87484 42.3752 9.41459 47.1268 13.144 50.8562C16.8734 54.5856 21.6249 57.1253 26.7978 58.1543C31.9706 59.1832 37.3324 58.6551 42.2051 56.6368C47.0778 54.6184 51.2425 51.2005 54.1727 46.8152C57.1029 42.4299 58.6668 37.2742 58.6668 32C58.6668 28.4981 57.9771 25.0305 56.637 21.7951C55.2968 18.5598 53.3326 15.62 50.8564 13.1438C48.3801 10.6676 45.4404 8.70333 42.2051 7.36321C38.9697 6.02308 35.5021 5.33333 32.0002 5.33333ZM34.6668 45.3333C34.6668 46.0406 34.3859 46.7189 33.8858 47.2189C33.3857 47.719 32.7074 48 32.0002 48C31.2929 48 30.6147 47.719 30.1146 47.2189C29.6145 46.7189 29.3335 46.0406 29.3335 45.3333V29.3333C29.3335 28.6261 29.6145 27.9478 30.1146 27.4477C30.6147 26.9476 31.2929 26.6667 32.0002 26.6667C32.7074 26.6667 33.3857 26.9476 33.8858 27.4477C34.3859 27.9478 34.6668 28.6261 34.6668 29.3333V45.3333ZM32.0002 21.3333C31.2091 21.3333 30.4357 21.0987 29.7779 20.6592C29.1201 20.2197 28.6074 19.595 28.3047 18.8641C28.0019 18.1332 27.9227 17.3289 28.077 16.553C28.2314 15.777 28.6123 15.0643 29.1717 14.5049C29.7312 13.9455 30.4439 13.5645 31.2198 13.4102C31.9957 13.2558 32.8 13.3351 33.5309 13.6378C34.2618 13.9406 34.8865 14.4533 35.3261 15.111C35.7656 15.7688 36.0002 16.5422 36.0002 17.3333C36.0002 18.3942 35.5787 19.4116 34.8286 20.1618C34.0785 20.9119 33.061 21.3333 32.0002 21.3333Z"
+                        fill="#6366F1" />
+                </svg>
+
+
+            </div>
+        </div>
+
+        <div class="mt-4 col-12 md:col-10 lg:col-10">
+            <div class="form-header pb-2 hr-1">
+                <h3>Product Information</h3>
+                <p>Enter relevant and useful product information.</p>
+            </div>
+
+            <div class="mt-4 form-container grid">
+                <div class="col-12 md:col-4 flex flex-column ">
+                    <label for="">Product Name <span class="text-red-500">*</span></label>
+                    <input pInputText class="mt-2" placeholder="Enter Product Name" formControlName="name">
+                </div>
+                <div class="col-12 md:col-4 flex flex-column">
+                    <label for="">Primary Category <span class="text-red-500">*</span></label>
+                    <app-product-category-dropdown class="mt-2" [parent]="0" 
+                        [control]="productForm.controls['primaryCategory'] | formControl"
+                        (categorySelected)="primaryCategorySelected($event)"></app-product-category-dropdown>
+                </div>
+                <div class="col-12 md:col-4 flex flex-column">
+                    <label for="">Secondary Category <span class="text-red-500">*</span></label>
+                    <app-product-category-dropdown class="mt-2" [parent]="_selectedParent"
+                        [control]="productForm.controls['secondaryCategory'] | formControl"></app-product-category-dropdown>
+                </div>
+                <div class="col-12 md:col-4 flex flex-column">
+                    <label for="">Product Code <span class="text-red-500">*</span></label>
+                    <input pInputText formControlName="productCode" class="mt-2" placeholder="Enter Product Code"
+                        formControlName="code">
+                </div>
+                <div class="col-12 md:col-4 flex flex-column">
+                    <label for="">Division <span class="text-red-500">*</span></label>
+                    <app-generic-master-dropdown fieldType="division" placeholder="Enter Product Division"
+                        [control]="productForm.controls['division'] | formControl"
+                        class="mt-2"></app-generic-master-dropdown>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="grid" [@video-enter]>
+        <div class="mt-4 col-12 lg:col-2 md:col-2 icon-section">
+            <div class="context-icon">
+                <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M53 20C53 20.7956 52.6839 21.5587 52.1213 22.1213C51.5587 22.6839 50.7956 23 50 23H43C42.9952 27.242 41.308 31.3089 38.3084 34.3084C35.3089 37.308 31.242 38.9952 27 39H25.7598L42.0181 53.7803C42.3098 54.0452 42.5466 54.3651 42.7147 54.7215C42.8828 55.078 42.979 55.4641 42.9979 55.8577C43.0167 56.2514 42.9578 56.6449 42.8246 57.0158C42.6913 57.3867 42.4862 57.7277 42.2211 58.0193C41.956 58.3109 41.636 58.5474 41.2794 58.7153C40.9229 58.8832 40.5367 58.9792 40.143 58.9979C39.7494 59.0165 39.3559 58.9573 38.9851 58.8238C38.6143 58.6903 38.2734 58.485 37.9819 58.2197L15.9819 38.2197C15.5339 37.8124 15.2197 37.2791 15.0804 36.6898C14.9412 36.1005 14.9836 35.4829 15.2019 34.9182C15.4202 34.3534 15.8044 33.868 16.3038 33.5256C16.8032 33.1832 17.3945 33 18 33H27C29.6512 32.997 32.193 31.9424 34.0677 30.0677C35.9424 28.193 36.997 25.6512 37 23H18C17.2044 23 16.4413 22.6839 15.8787 22.1213C15.3161 21.5587 15 20.7956 15 20C15 19.2044 15.3161 18.4413 15.8787 17.8787C16.4413 17.3161 17.2044 17 18 17H34.9945C34.0641 15.7583 32.8572 14.7503 31.4696 14.056C30.0819 13.3617 28.5516 13.0001 27 13H18C17.2044 13 16.4413 12.6839 15.8787 12.1213C15.3161 11.5587 15 10.7956 15 10C15 9.20435 15.3161 8.44129 15.8787 7.87868C16.4413 7.31607 17.2044 7 18 7H50C50.7956 7 51.5587 7.31607 52.1213 7.87868C52.6839 8.44129 53 9.20435 53 10C53 10.7956 52.6839 11.5587 52.1213 12.1213C51.5587 12.6839 50.7956 13 50 13H39.4768C40.4507 14.2121 41.2429 15.5595 41.8284 17H50C50.7956 17 51.5587 17.3161 52.1213 17.8787C52.6839 18.4413 53 19.2044 53 20Z"
+                        fill="#6366F1" />
+                </svg>
+
+
+            </div>
+        </div>
+
+        <div class="mt-4 col-12 md:col-10 ">
+            <div class="form-header">
+
+                <h3>Monetary Information</h3>
+                <p>Enter relevant and useful product monetary information.</p>
+            </div>
+
+            <div class="mt-4 form-container grid">
+                <div class="col-12 md:col-4 flex flex-column">
+                    <label for="">PTR</label>
+                    <p-inputNumber class="mt-2 w-full" placeholder="Enter PTR" formControlName="ptr">
+                    </p-inputNumber>
+                </div>
+                <div class="col-12 md:col-4  flex flex-column">
+                    <label for="">PTD</label>
+                    <p-inputNumber class="mt-2" placeholder="Enter PTD" formControlName="ptd">
+                    </p-inputNumber>
+                </div>
+
+                <div class="col-12  md:col-4  flex flex-column">
+                    <label for="">Display MRP ( &#8377; ) <span class="text-red-500">*</span></label>
+                    <p-inputNumber class="mt-2" placeholder="Enter Display MRP" formControlName="mrp">
+                    </p-inputNumber>
+                </div>
+                <div class="col-12   md:col-4 flex flex-column">
+                    <label for="">Unit <span class="text-red-500">*</span></label>
+                    <p-dropdown class="mt-2 form-dropdown" placeholder="Choose Unit" [options]="units"
+                        formControlName="unit"></p-dropdown>
+                </div>
+                <div class="col-12   md:col-4 flex flex-column">
+                    <label for="">Size <span class="text-red-500">*</span></label>
+                    <p-inputNumber class="mt-2" placeholder="Enter Size" formControlName="size">
+                    </p-inputNumber>
+                </div>
+                <div class="col-12  md:col-4  flex flex-column">
+                    <label for="">Packaging Type</label>
+
+                    <p-inputNumber class="mt-2" formControlName="packagingType"></p-inputNumber>
+
+                </div>
+                <div class="col-12  md:col-4 flex flex-column">
+                    <label for="">Min. Batch Quantity</label>
+                    <!-- <p-dropdown class="mt-2 form-dropdown" [options]="[1]"
+    
+                        placeholder="Choose Min. Batch Quantity"></p-dropdown> -->
+                    <p-inputNumber class="mt-2" formControlName="minBatchQty"></p-inputNumber>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+</form>
+
+<div class="mt-4 mb-4 flex justify-content-center align-items-center">
+    <div class="action-btn-tertiary">
+        <button pButton class="" label="Close" (click)="clearAndCloseForm()"></button>
+    </div>
+    <button pButton class="ml-4" label="Save" (click)="saveProductData()" [disabled]="!productForm.valid"></button>
+</div>

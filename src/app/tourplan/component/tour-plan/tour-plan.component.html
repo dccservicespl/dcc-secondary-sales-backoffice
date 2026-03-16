@@ -1,0 +1,225 @@
+<section class="" data-bs-backdrop="static">
+    <div class="flex justify-content-between align-items-center">
+      <div class="flex justify-content-start align-items-center">
+        <div class="header">
+          <div class="header-text">
+            <h3>Tour Plan</h3>
+            <p>View and manage Tour Plan.</p>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="flex justify-content-start align-items-center">
+        <div class="">
+          <button pButton class="ml-3" label="Total Days" (click)="showDialog()"></button>
+          <p-dialog  [modal]="true" [(visible)]="show" [style]="{ width: '40rem' }">
+            <p-table [value]="tourPlanDaysList" [responsiveLayout]="'scroll'" [tableStyle]="{ 'min-width': '100%' }">
+              <ng-template pTemplate="header">
+                <tr>
+                
+                  <th>Days</th>
+                  <th>Status</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data let-i="rowIndex">
+                <tr>
+                  
+                  <td>{{ data.noOfDays +' Days'}}</td>
+                  <td>
+                    <p-tag 
+                      *ngIf="data.active" 
+                      icon="pi pi-check" severity="success" value="Active"
+                      >
+                    </p-tag>
+                    
+                    <p-tag 
+                      *ngIf="!data.active" 
+                      icon="pi pi-times" severity="danger" value="Inactive">
+                    </p-tag>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </p-dialog>
+        </div>
+      </div> -->
+    </div>
+    
+    <div class="mt-4 shadow-card content">
+      <div class="flex justify-content-between align-items-center">
+        <div class="flex justify-content-start align-items-center">
+          <div class="action-btn-tertiary">
+            <p-button label="Filter" icon="pi pi-filter" styleClass="" class="mr-2" (click)="op.toggle($event)"
+            *ngIf="(filterCount$ | async)! <= 0"></p-button>
+          </div>
+          <p-button label="Filter" icon="pi pi-filter" [badge]="(filterCount$ | async)!.toString()" styleClass=""
+            class="mr-2" (click)="op.toggle($event)" *ngIf="(filterCount$ | async)! > 0"></p-button>
+  
+          <p-overlayPanel #op>
+            <ng-template pTemplate="content">
+              <div [formGroup]="filters">
+                <div class="flex-flex-column">
+                  <div class="mt-4 flex flex-column">
+                    <label for="">SO Name</label>
+                    <app-search-user-dropdown class="mt-2" [control]="filters.controls['soId'] | formControl"
+                    placeholder="Search SO" class="mt-2" [userType]="3"></app-search-user-dropdown>
+                  </div>
+                  <div class="mt-4 flex flex-column">
+                    <label for="">Zone</label>
+                    <app-generic-master-dropdown [control]="filters.controls['zoneId'] | formControl"
+                    fieldType="zone" class="mt-2" placeholder="Choose Zone"></app-generic-master-dropdown>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-5 w-full">
+                <p-button label="Apply" class="mt-4 w-full" styleClass="w-full" (onClick)="applyFilters(op)"></p-button>
+              </div>
+            </ng-template>
+          </p-overlayPanel>
+  
+          <!-- for clear filter -->
+          <div class="action-btn-tertiary">
+            <p-button label="" icon="pi pi-filter-slash" styleClass="action-btn-tertiary" (onClick)="clearFilters()"></p-button>
+          </div>
+        </div>
+  
+        <div class="flex justify-content-start align-items-center">
+          <div class="">
+            <button pButton class="ml-3" label="Add Total Days" icon="pi pi-plus" class="mr-2"
+                (click)="op2.toggle($event)"></button>
+          </div>
+  
+          <p-overlayPanel #op2>
+          <ng-template pTemplate="content">
+              <div [formGroup]="totalTourplanDays">
+                  <div class="flex-flex-column">
+                      <div class="flex flex-column">
+                          <label for="">No Of Days<span class="text-red-500">*</span></label>
+                          <input pInputText  type="number" 
+                          class="mt-2" 
+                          placeholder="Enter Total Tour Plan Days" 
+                          formControlName="noOfDays" 
+                          min="1" >  
+                      </div>
+
+                      <div class="mt-4 flex flex-column">
+                          <label for="">Description</label>
+                          <input pInputText class="mt-2 " placeholder="Enter Description" formControlName="description">   
+                      </div>
+                  </div>
+              </div>
+              <div class="mt-5 w-full">
+                  <p-button label="Submit" class="mt-4 w-full" styleClass="w-full"
+                      (onClick)="saveTourPlanDays(op2)" [disabled]="!totalTourplanDays.valid"></p-button>
+              </div>
+          </ng-template>
+          </p-overlayPanel>
+
+
+          <div class="">
+            <p-button label="" icon="pi pi-eye"   (click)="showDialog()"></p-button>
+            <p-dialog  header="Tour Plan Total Days" [modal]="true" [(visible)]="show" [style]="{ width: '35rem' }">
+              <!-- <p-table [value]="tourPlanDays" [responsiveLayout]="'scroll'" [tableStyle]="{ 'min-width': '100%' }"> -->
+              <p-table [value]="(tourPlanDays | async) || []" [responsiveLayout]="'scroll'" [tableStyle]="{ 'min-width': '100%' }">
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th style="width: 40%;">Days</th>
+                    <th style="width: 30%;">Status</th>
+                    <th style="width: 30%;">Action</th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-tourPlanDays let-i="rowIndex">
+                  <tr>
+                    
+                    <td>{{ tourPlanDays.noOfDays +' Days'}}</td>
+
+                    <td>
+                      <div class="action-btn-bar">
+                        <p-inputSwitch [ngModel]="tourPlanDays.active" 
+                        (onChange)="toggleUserState($event,tourPlanDays)">
+                        </p-inputSwitch>
+                      </div>
+                    </td>
+
+                    <td>
+                      <p-button 
+                          (onClick)="deleteTourPlaneDays(tourPlanDays)"
+                          severity="danger" 
+                          icon="pi pi-trash"
+                          *ngIf="!tourPlanDays.active">
+                      </p-button>
+                  </td>                                   
+
+                  </tr>
+                </ng-template>
+              </p-table>
+            </p-dialog>
+          </div>
+        </div>
+      </div>
+  
+      <!-- <div class="mt-3 chips-section">
+  
+              <p-chip *ngFor="let filter of $any(appliedFilters$|async) | keyvalue" class="mr-2">
+                  <ng-container *ngIf="filter.value && filter.key !== 'formType'">
+                      <div class="p-2">{{filter.value}}</div>
+                      <div class="chip-cross-btn">
+                          <button pButton icon="pi pi-times-circle" styleClass="p-button-rounded"
+                              (click)="clearFilter(filter)"></button>
+                      </div>
+                  </ng-container>
+              </p-chip>
+  
+          </div> -->
+
+
+      <div class="mt-4 user-table">
+        <p-table  [value]="(tourPlan | async) || []" [tableStyle]="{ 'min-width': '50rem' }"
+          styleClass="p-datatable-striped">
+          <ng-template pTemplate="header">
+            <tr>
+                <th>Apply Date</th>
+              <th style="width: 20rem">Full Name</th>
+              <th>Zone</th>
+              <th>Start Date</th>
+              <th>End Date</th>
+              <th>Status</th>
+              <th>Approved By</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-tourplan let-rowIdx="rowIndex">
+            <tr [@enter]="{ value: '', params: { delay: rowIdx * 100 } }">
+              <td><span class="link" [routerLink]="['/tour-plan',tourplan.id]">{{tourplan.createdOn | date }}</span></td>
+              <td>{{tourplan.createdByUser}}</td>
+              <td>{{tourplan.zone}}</td>
+              <td>{{tourplan.tourPlanStartDate | date}}</td>
+              <td>{{tourplan.tourPlanEndDate | date}}</td>
+              <td>
+                <!-- <p-tag severity="success" *ngIf="stock.stockStatus === 'SO-APPROVED'">SO APPROVED</p-tag> -->
+                <p-tag severity="success" *ngIf="tourplan.planStatus === 'Approved'">
+                    Approved</p-tag>
+                <p-tag severity="warning" *ngIf="tourplan.planStatus === 'Approval Pending'">
+                  Approval Pending</p-tag>
+                <p-tag severity="danger" *ngIf="tourplan.planStatus === 'Rejected'">
+                    Rejected</p-tag>
+            </td>
+            <td>
+              <div *ngIf="tourplan.approvedBy === 'ojbprod' && tourplan.planStatus === 'Approved'">
+                  Admin</div>
+              <div *ngIf="tourplan.approvedBy  !== 'ojbprod' && tourplan.planStatus === 'Approved'">
+                 {{tourplan.approvedBy}}</div>
+          </td>
+              
+            </tr>
+          </ng-template>
+        </p-table>
+  
+        <div class="mt-2">
+          <p-paginator  [rows]="(size$ | async)!" [totalRecords]="(recordCount$ | async)!"
+            (onPageChange)="paginate($event)" [showCurrentPageReport]="true"
+            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} Records"
+            [rowsPerPageOptions]="[10, 20, 30]" [scrollLeft]="true">
+          </p-paginator>
+        </div>
+      </div>
+    </div>
+  </section>

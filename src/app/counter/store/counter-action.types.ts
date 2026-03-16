@@ -1,0 +1,15 @@
+export enum OutletActions {
+  SEARCH = "[Outlet] search",
+  SEARCH_SUCCESS = "[Outlet] Search success.",
+  CREATE = "[Outlet] Create.",
+  CREATE_SUCCESS = "[Outlet] Create success.",
+  PAGINATE = "[Outlet] paginate",
+  CLEAR_FILTERS = "[Outlet] clear Filters",
+  TOGGLE_OUTLET_STATE = "[Outlet] Toggle outlet state.",
+  FIND_OUTLET_BY_ID = "[Outlet] find outlet by id",
+  FIND_OUTLET_BY_ID_SUCCESS = "[Outlet] Outlet success.",
+  FETCH_ALL_BEAT_NAME = "[Outlet] Fetch All Beat Name.",
+  FETCH_ALL_BEAT_NAME_SUCCESS = "[Outlet] Fetch All Beat Nam success",
+  UPDATE_OUTLET_BEATNAME_MARKET = "[Outlet] update outlet market beat",
+  UPDATE_OUTLET_BEATNAME_MARKET_SUCCESS = "[Outlet] update outlet market beat success",
+}

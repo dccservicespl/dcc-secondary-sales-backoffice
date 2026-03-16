@@ -1,0 +1,18 @@
+export enum TourPlanAction{
+    FETCH_TOURPLAN = "[TOURPLAN] Fetch TourPlan.",
+    FETCH_TOURPLAN_SUCCESS = "[TOURPLAN] Fetch TourPlan success.",
+    PAGINATE = "[TOURPLAN] Paginate list",
+    FIND_TOUR_PLAN_BY_ID = "[TOURPLAN] Find Tour Plan By Id",
+    FIND_TOUR_PLAN_BY_ID_SUCCESS ="[TOURPLAN] Find Tour Plan By Id success",
+    UPDATE_TOURPLAN_STATUS="[TOURPLAN] Update TourPlan Status ",
+    UPDATE_TOURPLAN_STATUS_SUCCESS = " [TOURPLAN] Update TourPlan Status success",
+    SAVE_TOTAL_DAYS = "[TOURPLAN] Save Total Tour Plan Days",
+    SAVE_SUCCESS = "Save Successfully",
+    TOGGLE_STATE = "[TOURPLAN] Toggle state.",
+    TOGGLE_STATE_SUCCESS = "[TOURPLAN] Toggle state success.",
+    FETCH_TOURPLAN_DAYS = "[TOURPLAN] Fetch TourPlan Days List.",
+    FETCH_TOURPLAN_DAYS_SUCCESS = "[TOURPLAN] Fetch TourPlan Days List success.",
+    DELETE_TOURPLAN_DAYS_BY_ID = "[TOURPLAN] Delete TourPlanDays.",
+    DELETE_TOURPLAN_DAYS_BY_ID_SUCCESS = "[TOURPLAN] Delete TourPlanDays success.",
+    CLEAR_FILTERS = '[TOURPLAN] Clear Filter.',
+}

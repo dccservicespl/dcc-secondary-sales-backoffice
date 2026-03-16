@@ -1,0 +1,32 @@
+@import "../.././../../assets/layout/styles/app/variables";
+
+
+.p-fileipload::ng-deep {
+
+.choose-btn {
+    background-color: $tw-color-indigo-200 !important;
+    color: $tw-color-indigo-700 !important;
+
+    &:hover {
+
+    background-color: $tw-color-indigo-300 !important;
+    color: $tw-color-indigo-800 !important;
+    }
+
+}
+}
+
+
+.p-fileupload .p-fileupload-content {
+    background: #ffffff;
+    padding: 2rem 1rem;
+    border: none !important;
+    color: #495057;
+    border-bottom-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+}
+
+
+.video-link-entry-container {
+    min-width: 350px;
+}

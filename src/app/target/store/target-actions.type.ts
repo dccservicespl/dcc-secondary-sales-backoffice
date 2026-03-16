@@ -1,0 +1,16 @@
+export enum TargetActions {
+  SAVE = "[Target] Save st.",
+  SAVE_SUCCESS = "[Target] Save st success.",
+  FETCH_Target = "[ST] Fetch st",
+  FETCH_Target_SUCCES = "[ST] Fetch st success.",
+  FETCH_CURRENT_Target = "[ST] Fetch current st.",
+  FETCH_CURRENT_Target_SUCCESS = "[ST] Fetch current st success.",
+  PAGINATE = "[Target] Paginate list",
+  CLEAR_FILTERS = "[Target] Clear filters.",
+  EXPORT_TARGET = "[TARGET] Export TARGET.",
+  TARGET_EXPORTED = "[TARGET] TARGET Exported.",
+  UPLOAD_TARGET = "[Target] Upload target",
+  UPLOAD_TARGET_SUCCESS = "[Target] Upload Target success.",
+  SYNC_TARGETS = "[Target] Sync Targets",
+  SYNC_TARGETS_SUCCESS = "[Target] Sync Targets success.",
+}

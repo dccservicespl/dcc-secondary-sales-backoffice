@@ -1,0 +1,87 @@
+<section class="min-h-full">
+    <div class="header pb-3">
+        <div class="header-text">
+            <h3>Products</h3>
+            <p>Total {{(_products$ | async)?.length}} Products are listed.</p>
+        </div>
+        <div class="action-section">
+            <p-button label="Add Product" class="mr-2" styleClass="action-btn-primary" icon="pi pi-plus-circle"
+                [routerLink]="['add']"></p-button>
+
+        </div>
+    </div>
+
+    <div class="mt-4 item-list-container h-full">
+
+        <div class="relative card item-card" *ngFor="let item of (_products$ | async); let i =  index"
+            [@enter]="{ value: '', params: { delay: i * 100 } }">
+            <div class="card-icon-container absolute ">
+                <p-button icon="pi pi-pencil" styleClass=" p-button-link " class="card-action-btn"
+                    [routerLink]="[item.data.url]"></p-button>
+                <p-button icon="pi pi-trash" styleClass=" p-button-link " class="card-action-btn"
+                    (onClick)="showDeleteConfirmation()"></p-button>
+            </div>
+            <div>
+                <div class="text-center  item-card_img" [routerLink]="[item.data.url]">
+                    <img [src]="item.data.image" alt="">
+                </div>
+                <div class="item-card_text">
+                    <h4 class="mt-2 item-card_label ">
+                        {{item.label | ellipsis: 25}}
+                    </h4>
+
+                    <h4 class="mt-2 item-card_label__price">{{item.data.productMRP | currency: "INR"}}</h4>
+
+                    <div class="mt-2 flex align-items-center">
+                        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M10.6668 13.3333C10.6668 11.8606 11.8607 10.6667 13.3335 10.6667H29.7911C30.4983 10.6667 31.1764 10.9476 31.6767 11.4477L53.01 32.7811C54.0514 33.8224 54.0514 35.5109 53.01 36.5523L36.5524 53.0099C35.5111 54.0512 33.8226 54.0512 32.7812 53.0099L11.4479 31.6765C10.9478 31.1763 10.6668 30.4981 10.6668 29.7909V13.3333ZM13.3335 5.33333C8.91523 5.33333 5.3335 8.91506 5.3335 13.3333V29.7909C5.3335 31.9125 6.17635 33.9475 7.67664 35.4477L29.01 56.7811C32.1343 59.9053 37.1994 59.9053 40.3236 56.7811L56.7812 40.3235C59.9055 37.1992 59.9055 32.1341 56.7812 29.0099L35.4479 7.67647C33.9476 6.17618 31.9127 5.33333 29.7911 5.33333H13.3335ZM21.3335 26.6667C24.279 26.6667 26.6668 24.2788 26.6668 21.3333C26.6668 18.3878 24.279 16 21.3335 16C18.388 16 16.0002 18.3878 16.0002 21.3333C16.0002 24.2788 18.388 26.6667 21.3335 26.6667Z"
+                                fill="#818CF8" />
+                        </svg>
+
+                        <p class="ml-2 mt-2 pb-2">
+                            {{item.parent.label}}, {{item.parent.parent.label}}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</section>
+
+
+<p-dialog header="Add Category" [(visible)]="_addDialogVisible" [modal]="true" [breakpoints]="{ '960px': '55vw' }"
+    [style]="{ width: '25vw' }" [draggable]="false" [resizable]="false">
+
+    <div class="flex flex-column">
+        <label for="">Category Name</label>
+        <div class="add-input">
+            <input class="mt-2 " type="text" pInputText>
+        </div>
+    </div>
+
+    <div class="mt-4 flex justify-content-end">
+
+        <div class="action-btn-tertiary">
+            <button pButton label="Cancel" class="action-btn-tertiary" (click)="hideAddDialog()"></button>
+        </div>
+        <button pButton label="Save" class="ml-3"></button>
+    </div>
+</p-dialog>
+
+<p-confirmDialog #cd [style]="{width: '25vw'}" [breakpoints]="{ '960px': '55vw' }"
+    styleClass="destructive-confirm-dialog">
+    <ng-template pTemplate="header">
+        <h3>Delete</h3>
+    </ng-template>
+    <ng-template pTemplate="footer">
+        <div class="flex justify-content-end align-items-center">
+            <div class="action-btn-tertiary">
+                <button type="button" pButton label="Cancel" (click)="cd.reject()"></button>
+            </div>
+            <button type="button" pButton label="Delete" (click)="cd.accept()" class="p-button-danger"></button>
+        </div>
+    </ng-template>
+</p-confirmDialog>

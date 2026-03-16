@@ -1,0 +1,224 @@
+@import "./variables";
+
+.link {
+    font-weight: 600;
+    color: $tw-color-slate-600;
+    cursor: pointer;
+    &:hover {
+        color: $tw-color-slate-700;
+        text-decoration: underline;
+        text-underline-offset: 5px;
+        transition: all 0.1 ease-in;
+    }
+}
+.card {
+    background: var(--surface-card);
+    border: 1px solid var(--surface-border);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--card-shadow);
+    border-radius: 6px !important;
+}
+.shadow-card {
+    background: var(--surface-card);
+    border: none;
+    padding: 2rem;
+    margin-bottom: 2rem;
+
+    box-shadow: 1px 2px 25px $tw-color-slate-200 !important;
+    border-radius: 6px;
+}
+
+.action-btn {
+    &-danger {
+        background-color: $tw-color-red-100;
+        color: $tw-color-red-600;
+        border: none;
+    }
+
+    &-tertiary {
+        .p-button {
+            background-color: $tw-color-slate-200;
+            color: $tw-color-slate-700;
+            border: none;
+        }
+
+        .p-button:enabled:hover {
+            background: $tw-color-slate-300;
+            color: $tw-color-slate-800;
+            border: none;
+        }
+    }
+
+    &-secondary {
+        .p-button {
+            background-color: $tw-color-indigo-100;
+            color: $tw-color-indigo-700;
+            border: none;
+        }
+
+        &:hover {
+            .p-button:enabled:hover {
+                background: $tw-color-indigo-200;
+                color: $tw-color-indigo-800;
+                border: none;
+            }
+        }
+    }
+
+    &-secondary_2 {
+        .p-button {
+            background-color: transparent;
+            color: $tw-color-indigo-700;
+            border: none;
+        }
+
+        &:hover {
+            .p-button:enabled:hover {
+                background: $tw-color-indigo-100;
+                color: $tw-color-indigo-800;
+                border: none;
+            }
+        }
+    }
+}
+
+.summary-header {
+    color: $tw-color-slate-500;
+}
+.summary-info {
+    p {
+        margin: 0;
+    }
+
+    &_key {
+        color: $tw-color-slate-500;
+        margin: 0 !important;
+    }
+    &_value {
+        font-weight: 600;
+        color: $tw-color-slate-700;
+        margin-top: 0.2rem !important;
+    }
+}
+
+.context-icon {
+    background-color: #f1f1ff;
+    border-radius: 100%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    &_nude {
+        background-color: transparent;
+        border-radius: 100%;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+.chip-cross-btn {
+    .p-button.p-button-icon-only {
+        width: 2rem;
+        padding: 0;
+    }
+    .p-button {
+        color: var(--indigo-700);
+        background: transparent;
+        border: none;
+        padding: 0.75rem 1.25rem;
+        font-size: 1rem;
+        transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+        border-radius: 6px;
+    }
+    .p-button:enabled:hover {
+        background: transparent;
+        color: var(--indigo-700);
+        border-color: transparent;
+    }
+}
+
+.bg-overlay {
+    &_gray {
+        background-color: $tw-color-slate-100;
+    }
+
+    &_indigo {
+        background-color: $tw-color-indigo-50;
+    }
+}
+
+.rounded {
+    &-sm {
+        border-radius: 6px;
+    }
+}
+
+.border-bottom {
+    &_sm {
+        border-bottom: 1px solid $tw-color-slate-200;
+    }
+}
+
+.mismatched {
+    &-row {
+        background: #f913130d !important ;
+        transition: box-shadow 0.2s;
+    }
+
+    &-arrow {
+        color: $tw-color-red-500;
+        font-size: 1rem;
+    }
+}
+
+.tag {
+    &-inactive {
+        .p-tag.p-tag-danger {
+            background-color: $tw-color-slate-400;
+            color: #ffffff;
+        }
+    }
+}
+
+.input-err {
+    .p-inline-message.p-inline-message-error {
+        background: transparent;
+        border: solid #ff5757;
+        border-width: 0px;
+    }
+    .p-inline-message {
+        padding: 0 0.25rem;
+        margin: 0;
+        border-radius: 6px;
+    }
+}
+
+.thumnail {
+    img {
+        border-radius: 5px;
+        box-shadow: 1px 2px 14px var(--gray-300);
+    }
+}
+
+.no-record-message {
+    font-style: italic;
+    color: #888;
+}
+
+.hr {
+    &-1 {
+        border-bottom: 1px solid $tw-color-slate-200;
+    }
+
+    &-10 {
+        border-bottom: 1px solid $tw-color-slate-400;
+    }
+}

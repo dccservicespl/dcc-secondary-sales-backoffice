@@ -1,0 +1,219 @@
+<section class="">
+
+    <div class="header">
+        <div class="header-text">
+            <h3>Beat Name</h3>
+            <p>view, manage and add beat name.</p>
+        </div>
+    </div>
+
+    <div class="mt-4 shadow-card content">
+        <div class="flex justify-content-between align-items-center">
+            <div class="flex justify-content-start align-items-center">
+                <div class="action-btn-tertiary">
+                    <p-button label="Filter" icon="pi pi-filter" styleClass="" class="mr-2"
+                        (click)="op.toggle($event)" *ngIf="(filterCount$ | async)! <= 0"></p-button>
+                </div>
+                <p-button label="Filter" icon="pi pi-filter" [badge]="(filterCount$ | async)!.toString()" styleClass=""
+          class="mr-2" (click)="op.toggle($event)" *ngIf="(filterCount$ | async)! > 0"></p-button>
+
+                <p-overlayPanel #op>
+                    <ng-template pTemplate="content">
+                        <div [formGroup]="filters">
+                            <div class="flex-flex-column">
+                                <div class="mt-4 flex flex-column">
+                                    <label for=""> Beat Name</label>
+                                    <app-beat-name-dropdown class = "mt-2" [control] = "filters.controls['beatName'] | formControl" placeholder="Choose Beat Name"></app-beat-name-dropdown>
+                                    <!-- <input pInputText class="mt-2 w-full" placeholder="Enter Beat Name"
+                                        formControlName="beatName" /> -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-5 w-full">
+                            <p-button label="Apply" class="mt-4 w-full" styleClass="w-full" (onClick)="applyFilters(op)"></p-button>
+                        </div>
+                    </ng-template>
+                </p-overlayPanel>
+                <div class="action-btn-tertiary">
+                    <p-button label="" icon="pi pi-filter-slash" styleClass="action-btn-tertiary" (onClick)="clearFilters()"></p-button>
+                </div>
+            </div>
+            <div class="ml-2">
+                <button pButton label="Add Beat Name" icon="pi pi-plus" class="ml-4"
+                    (click)="openAddBeatName()"></button>
+            </div>
+        </div>
+
+
+
+        <p-dialog header="{{ dialogTitle }} Beat Name" [(visible)]="addBeatNameDialogVisibility "[style]="{ width: '45vw', height: '70vh' }" [closable]="false" [modal]="true" [formGroup]="addBeatName">
+            <div class="flex py-2">
+              <div class="grid">
+                <div class="flex flex-wrap">
+
+                <div class="col-12 md:col-6 lg:col-6 flex flex-column">
+                    <label for="">Beat Name: <span class="text-red-500">*</span></label>
+                    <div class="mt-1">
+                        <input pInputText class="mt-2 w-full" placeholder="Enter Beat Name" formControlName="beatName" />
+                    </div>
+                    <div *ngIf="addBeatName.get('beatName')?.invalid && addBeatName.get('beatName')?.touched"
+                      class="mt-2">
+                      <div *ngIf="addBeatName.get('beatName')?.hasError('required')" class="input-err">
+                        <p-message severity="error" text="Beat name is required"> </p-message>
+                      </div>
+                    </div>
+                </div>
+
+                <div class="col-12 md:col-6 lg:col-6 flex flex-column">
+                    <label for="">Zone <span class="text-red-500">*</span></label>
+                    <div class="mt-2">
+                        <app-generic-master-dropdown [control]="addBeatName.controls['companyZone'] | formControl"
+                        fieldType="zone" placeholder="Choose Company Zone" class="mt-2 w-full"></app-generic-master-dropdown>
+                    </div>
+                    
+                    <div *ngIf="addBeatName.get('companyZone')?.invalid && addBeatName.get('companyZone')?.touched"
+                        class="mt-2">
+                        <div *ngIf="addBeatName.get('companyZone')?.hasError('required')" class="input-err">
+                            <p-message severity="error" text="Company Zone is required."> </p-message>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 md:col-6 lg:col-6 flex flex-column">
+                    <label for="">Associate Designation <span class="text-red-500">*</span></label>
+                    <div class="mt-2">
+                        <app-priority-usertype-dropdown
+                        [control]="addBeatName.controls['associateDesignation'] | formControl"
+                        [priority]=9 (value)="handlePriorUserSelection($event)"
+                        placeholder="Choose Designation"></app-priority-usertype-dropdown>
+                    </div>
+
+                    <div *ngIf="addBeatName.get('associateDesignation')?.invalid && addBeatName.get('associateDesignation')?.touched"
+                        class="mt-2">
+                        <div *ngIf="addBeatName.get('associateDesignation')?.hasError('required')" class="input-err">
+                            <p-message severity="error" text="Reporting Manager Designation is required."> </p-message>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-12 md:col-8 lg:col-6 flex flex-column">
+                    <label for="">Associate User: <span class="text-red-500">*</span></label>
+                    <div class="mt-0">
+                        <app-search-user-dropdown [control]="addBeatName.controls['reportingTo'] | formControl" placeholder="Search Associate User"
+                            [userType]="+(this._selectedPriorUserType?.id || 0)" class="mt-2"
+                            >
+                        </app-search-user-dropdown>
+                    </div>
+                    
+                    <div *ngIf="addBeatName.get('reportingTo')?.invalid && addBeatName.get('reportingTo')?.touched" class="mt-2">
+                        <div *ngIf="addBeatName.get('reportingTo')?.hasError('required')" class="input-err">
+                            <p-message severity="error" text="Associate User Name is required."> </p-message>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-12 md:col-6 lg:col-6 flex flex-column">
+                    <label for="">Beat Type<span class="text-red-500">*</span></label>
+                    <div class="mt-2">
+                        <app-beat-type-dropdown [control]="addBeatName.controls['beatType'] | formControl"
+                        fieldType="beatType" placeholder="Choose Beat Type" class="mt-2 w-full"></app-beat-type-dropdown>
+                    </div>
+                    
+                    <div *ngIf="addBeatName.get('beatType')?.invalid && addBeatName.get('beatType')?.touched"
+                        class="mt-2">
+                        <div *ngIf="addBeatName.get('beatType')?.hasError('required')" class="input-err">
+                            <p-message severity="error" text="Beat Type is required."> </p-message>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-12 md:col-6 lg:col-6 flex flex-column">
+                    <label for="">Product Division <span class="text-red-500">*</span></label>
+                    <div class="mt-2">
+                        <app-generic-master-dropdown [control]="addBeatName.controls['productDivision'] | formControl"
+                        fieldType="division" placeholder="Choose Product Division"
+                        class="mt-2"></app-generic-master-dropdown>
+                    </div>
+
+                    <div *ngIf="addBeatName.get('productDivision')?.invalid && addBeatName.get('productDivision')?.touched"
+                        class="mt-2">
+                        <div *ngIf="addBeatName.get('productDivision')?.hasError('required')" class="input-err">
+                            <p-message severity="error" text="Product Division is required."> </p-message>
+                        </div>
+                    </div>
+                </div>
+
+                
+        
+                  <div class="col-12">
+                    <div class="mb-2 flex flex justify-content-center align-items-center">
+                      <div class="action-btn-tertiary">
+                        <button pButton label="Cancel" class="action-btn-tertiary" (click)="closeAddBeatName()"></button>
+                      </div>
+                      <button pButton label="{{ dialogTitle }}" (click)="saveBeatName()" [disabled]="!addBeatName.valid"
+                        class="ml-3"></button>
+                    </div>
+                  </div>
+                </div>
+        
+              </div>
+            </div>
+          </p-dialog>
+
+        <div class="mt-4 user-table">
+            <p-table [value]="(beatNameList$ | async) || []" [tableStyle]="{ 'min-width': '50rem' }"
+                styleClass="p-datatable-striped">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th>Beat Name</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                        <th>Edit</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-beatname let-i="rowIndex">
+                    <tr [@enter]="{value: '', params: {delay: i* 100}}">
+                        <td>{{beatname.beatName}}</td>
+                          
+                        <td>
+                            <p-tag severity="success" *ngIf="beatname.active">ACTIVE</p-tag>
+                            <div class="tag-inactive">
+                                <p-tag severity="danger" *ngIf="!beatname.active">INACTIVE</p-tag>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="action-btn-bar">
+                                <p-inputSwitch [ngModel]="beatname.active"
+                                 (onChange) = "toggleState($event,beatname )"></p-inputSwitch>
+                            </div>
+                        </td>
+                        <td>
+                            
+                            <span class="link" (click) = "openBeatNameEditBox(beatname.id)">
+                                <i class="pi pi-pencil"></i>
+                            </span>
+                        
+                      </td>
+                    </tr>
+
+                </ng-template>
+            </p-table>
+
+            <div class="table-paginator">
+
+                <div class="mt-2">
+                    <p-paginator [rows]="(size$ | async)!" [totalRecords]="(recordCount$ | async)!"
+                        (onPageChange)="paginate($event)" [showCurrentPageReport]="true"
+                        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} Records"
+                        [rowsPerPageOptions]="[10, 20, 30]" [scrollLeft]="true">
+                    </p-paginator>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

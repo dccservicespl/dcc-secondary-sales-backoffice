@@ -1,0 +1,177 @@
+<section class="">
+  <div class="header">
+    <div class="header-text">
+      <h3>Beat Change Request Approvals</h3>
+      <p>View and manage beat change request approvals.</p>
+    </div>
+  </div>
+
+  <div class="mt-4 shadow-card content">
+    <div class="flex justify-content-between align-items-center">
+      <div class="flex justify-content-start align-items-center">
+        <!-- filtering -->
+        <div class="action-btn-tertiary">
+          <p-button
+            label="Filter"
+            icon="pi pi-filter"
+            styleClass=""
+            class="mr-2"
+            (click)="op.toggle($event)"
+            *ngIf="(filterCount$ | async)! <= 0"
+          ></p-button>
+        </div>
+
+        <p-button
+          label="Filter"
+          icon="pi pi-filter"
+          [badge]="(filterCount$ | async)!.toString()"
+          styleClass=""
+          class="mr-2"
+          (click)="op.toggle($event)"
+          *ngIf="(filterCount$ | async)! > 0"
+        ></p-button>
+
+        <p-overlayPanel #op>
+          <ng-template pTemplate="content">
+            <div [formGroup]="filters">
+              <div class="flex-flex-column">
+                <div class="flex flex-column">
+                  <label for="">From Date</label>
+                  <p-calendar
+                    formControlName="fromDate"
+                    dateFormat="dd/mm/yy"
+                    placeholder="Choose From Date"
+                    class="mt-2"
+                  ></p-calendar>
+                </div>
+
+                <div class="mt-3 flex flex-column">
+                  <label for="">To Date</label>
+                  <p-calendar
+                    formControlName="toDate"
+                    dateFormat="dd/mm/yy"
+                    placeholder="Choose To Date"
+                    class="mt-2"
+                  ></p-calendar>
+                </div>
+
+                <div class="mt-4 flex flex-column">
+                  <label for="">SO Name/Code </label>
+                  <app-search-user-dropdown
+                    class="mt-2"
+                    [userType]="3"
+                    [control]="filters.controls['soId'] | formControl"
+                    placeholder="Search SO Name/Code"
+                  ></app-search-user-dropdown>
+                </div>
+
+                <div class="mt-4 flex flex-column">
+                  <label for="">Beat Name</label>
+                  <app-beat-name-dropdown
+                    class="mt-2"
+                    [control]="filters.controls['beatId'] | formControl"
+                    placeholder="Choose Beat Name"
+                  ></app-beat-name-dropdown>
+                </div>
+              </div>
+            </div>
+            <div class="mt-5 w-full">
+              <p-button
+                label="Apply"
+                class="mt-4 w-full"
+                styleClass="w-full"
+                (onClick)="applyFilters(op)"
+              ></p-button>
+            </div>
+          </ng-template>
+        </p-overlayPanel>
+
+        <!-- clear filter -->
+        <div class="action-btn-tertiary">
+          <p-button
+            label=""
+            icon="pi pi-filter-slash"
+            styleClass="action-btn-tertiary"
+            (click)="clearFilters()"
+          ></p-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table Header and table value -->
+    <div class="mt-4 user-table">
+      <p-table
+        [value]="(beatChangeReq | async) || []"
+        [tableStyle]="{ 'min-width': '50rem' }"
+        styleClass="p-datatable-striped"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <!-- Routing on Plane beat : fetch row details by clicking Plane Beat -->
+            <th>Plan Beat</th>
+            <th>Request Beat</th>
+            <th>SO Name</th>
+            <th>Created On</th>
+            <th>Status</th>
+            <th>Approved By</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-beatChangeReq let-rowIdx="rowIndex">
+          <tr [@enter]="{ value: '', params: { delay: rowIdx * 100 } }">
+            <td>
+              <span class="link" [routerLink]="[beatChangeReq.id]">{{
+                beatChangeReq.lastBeat.beatName
+              }}</span>
+            </td>
+            <!-- <td>{{beatChangeReq.lastBeat.beatName}}</td> -->
+            <td>{{ beatChangeReq.updatedBeat.beatName }}</td>
+            <td>{{ beatChangeReq.tourPlanId.soId.fullName }}</td>
+            <td>{{ beatChangeReq.createdOn | date }}</td>
+            <td>
+              <p-tag
+                severity="success"
+                *ngIf="beatChangeReq.status === 'Approved'"
+              >
+                Approved</p-tag
+              >
+              <p-tag
+                severity="warning"
+                *ngIf="beatChangeReq.status === 'Approval Pending'"
+              >
+                Approval Pending</p-tag
+              >
+              <p-tag
+                severity="danger"
+                *ngIf="beatChangeReq.status === 'Rejected'"
+              >
+                Rejected</p-tag
+              >
+            </td>
+            <td>
+              <div *ngIf="beatChangeReq.approvedBy.fullName === 'ojbprod'">
+                Admin
+              </div>
+              <div *ngIf="beatChangeReq.approvedBy.fullName !== 'ojbprod'">
+                {{ beatChangeReq.approvedBy?.fullName }}
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+
+      <!-- showing records on the bottom of the page -->
+      <div class="table-paginator">
+        <p-paginator
+          [rows]="(size$ | async)!"
+          [totalRecords]="(recordCount$ | async)!"
+          (onPageChange)="paginate($event)"
+          [showCurrentPageReport]="true"
+          currentPageReportTemplate="Showing {first} to {last} of {totalRecords} Records"
+          [rowsPerPageOptions]="[10, 20, 30]"
+          [scrollLeft]="true"
+        >
+        </p-paginator>
+      </div>
+    </div>
+  </div>
+</section>

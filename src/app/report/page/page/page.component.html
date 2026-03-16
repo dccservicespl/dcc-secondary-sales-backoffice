@@ -1,0 +1,65 @@
+<div class="grid ">
+    <app-export-card class="col-12 md:col-6 lg:col-4" heading="Purchase/Sale Data"
+        desc="Purchase/Sales report of outlet(s)">
+        <ng-template #download>
+            <!-- <btn-daily-purchase-export></btn-daily-purchase-export> -->
+            <button pButton icon="pi pi-download" [routerLink]="['/reports', 'SALE_PURCHASE']"></button>
+        </ng-template>
+    </app-export-card>
+    <app-export-card class="col-12 md:col-6 lg:col-4" heading="BA Performance" desc="Performace report of BA">
+        <ng-template #download>
+            <button pButton icon="pi pi-download" [routerLink]="['/reports', 'BA_PERFORMANCE']"></button>
+        </ng-template>
+    </app-export-card>
+    <app-export-card class="col-12 md:col-6 lg:col-4" heading="BA Attendance Summary"
+        desc="Attendance Summary Report of BA">
+        <ng-template #download>
+            <button pButton icon="pi pi-download" [routerLink]="['/reports', 'ATTENDANCE_SUMMARY']"></button>
+        </ng-template>
+    </app-export-card>
+
+    <app-export-card class="col-12 md:col-6 lg:col-4" heading="BA Attendance Details"
+        desc="Attendance Details Report of BA">
+        <ng-template #download>
+            <button pButton icon="pi pi-download" [routerLink]="['/reports', 'ATTENDANCE_DETAILS']"></button>
+        </ng-template>
+    </app-export-card>
+    <app-export-card class="col-12 md:col-6 lg:col-4" heading="Counter Stock " desc="Monthly Counter stock report">
+        <ng-template #download>
+            <button pButton icon="pi pi-download" [routerLink]="['/reports', 'COUNTER_STOCK']"></button>
+        </ng-template>
+    </app-export-card>
+    <app-export-card class="col-12 md:col-6 lg:col-4" heading="Primary Cat Analysis"
+        desc="Primary Category Analysis Report">
+        <ng-template #download>
+            <button pButton icon="pi pi-download" [routerLink]="['/reports', 'PRIMARY_CATEGORY_ANALYSIS']"></button>
+        </ng-template>
+    </app-export-card>
+    <app-export-card class="col-12 md:col-6 lg:col-4" heading="Secondary Cat Analysis "
+        desc="Secondary Category Analysis report">
+        <ng-template #download>
+            <button pButton icon="pi pi-download" [routerLink]="['/reports', 'SECONDARY_CATEGORY_ANALYSIS']"></button>
+        </ng-template>
+    </app-export-card>
+
+    <app-export-card class="col-12 md:col-6 lg:col-4" heading="BA Details" desc="BA Details report">
+        <ng-template #download>
+            <button pButton icon="pi pi-download" [routerLink]="['/reports', 'USER']"></button>
+        </ng-template>
+    </app-export-card>
+    <app-export-card class="col-12 md:col-6 lg:col-4" heading="Outlet Details " desc="Outlet Details report">
+        <ng-template #download>
+            <button pButton icon="pi pi-download" [routerLink]="['/reports', 'OUTLET']"></button>
+        </ng-template>
+    </app-export-card>
+    <app-export-card class="col-12 md:col-6 lg:col-4" heading="Distributor Details " desc="Distributor Details report">
+        <ng-template #download>
+            <button pButton icon="pi pi-download" [routerLink]="['/reports', 'DISTRIBUTOR']"></button>
+        </ng-template>
+    </app-export-card>
+    <!-- <app-export-card class="col-12 md:col-6 lg:col-4" heading="Export BA Rank " desc="Export BA Rank in Excel format">
+        <ng-template #download>
+            <btn-ba-rank-report></btn-ba-rank-report>
+        </ng-template>
+    </app-export-card> -->
+</div>

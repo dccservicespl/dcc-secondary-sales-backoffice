@@ -1,0 +1,142 @@
+<section class="">
+
+    <div class="header">
+        <div class="header-text">
+            <h3>Sales</h3>
+            <p>View all sales and download invoice.</p>
+        </div>
+    </div>
+
+
+
+    <div class="mt-4 shadow-card content">
+        <div class="flex justify-content-between align-items-center">
+            <div class="flex justify-content-start align-items-center">
+                <div class="action-btn-tertiary">
+                    <p-button label="Filter" icon="pi pi-filter" styleClass="" class="mr-2" (click)="op.toggle($event)"
+                        *ngIf="(filterCount$ | async)! <= 0"></p-button>
+                </div>
+                <p-button label="Filter" icon="pi pi-filter" [badge]="(filterCount$ | async)!.toString()" styleClass=""
+                    class="mr-2" (click)="op.toggle($event)" *ngIf="(filterCount$ | async)! > 0"></p-button>
+
+
+                <p-overlayPanel #op>
+                    <ng-template pTemplate="content">
+                        <div [formGroup]="filters">
+                            <div class="flex-flex-column">
+                                <div class="flex flex-column">
+                                    <label for="">Sales Date Range</label>
+                                    <p-calendar class="mt-2 w-full" placeholder="Choose Sales Date Range"
+                                        formControlName="rqstDate" selectionMode="range"
+                                        dateFormat="dd/mm/yy"></p-calendar>
+                                </div>
+                                <div class="mt-4 flex flex-column">
+                                    <label for="">Outlet</label>
+                                    <app-outlet-dropdown class="mt-2"
+                                        [control]="filters.controls['outlet'] | formControl"></app-outlet-dropdown>
+                                </div>
+                                <div class="mt-4 flex flex-column">
+                                    <label for="">BA Name/Code </label>
+                                    <app-search-user-dropdown class="mt-2" [userType]="4"
+                                        [control]="filters.controls['user'] | formControl"
+                                        placeholder="Search BA"></app-search-user-dropdown>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-5 w-full">
+                            <p-button label="Apply" class="mt-4 w-full" styleClass="w-full"
+                                (onClick)="applyFilters(op)"></p-button>
+                        </div>
+                    </ng-template>
+                </p-overlayPanel>
+
+                <div class="action-btn-tertiary">
+                    <p-button label="" icon="pi pi-filter-slash" styleClass="action-btn-tertiary"
+                        (onClick)="clearFilters()"></p-button>
+                </div>
+            </div>
+
+            <div class="flex justify-content-start align-items-center">
+
+                <!-- <div class="">
+                    <button pButton label="Export" icon="pi pi-file-export" (click)="ex.toggle($event)"></button>
+                </div> -->
+                <!-- <button pButton label="Add User" icon="pi pi-plus-circle" [routerLink]="['users']"
+                    class="ml-4"></button> -->
+            </div>
+        </div>
+        <!-- <div class="mt-3 chips-section">
+
+            <p-chip *ngFor="let filter of selectedFilters" class="mr-2">
+                <div class="p-2">{{filter.value}}</div>
+                <div class="chip-cross-btn">
+                    <button pButton icon="pi pi-times-circle" styleClass="p-button-rounded"
+                        (click)="clearFilter(filter)"></button>
+                </div>
+            </p-chip> 
+
+        </div> -->
+        <div class="mt-4 user-table">
+            <p-table [value]="(stockList$ | async ) || []" [tableStyle]="{ 'min-width': '50rem' }"
+                styleClass="p-datatable-striped">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th>Date</th>
+                        <th>Transaction Date</th>
+                        <th>Outlet Name</th>
+                        <th>BA Name</th>
+                        <th>Net Amount</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-sale let-i="rowIndex">
+                    <tr [@enter]="{value: '', params: {delay: i * 100}}">
+                        <td><span class="link" [routerLink]="[sale.id]">{{ sale.createdOn | date }}</span></td>
+                        <td>{{sale.transactionDate | date}}</td>
+                        <td>{{ sale.outlet?.outletName + " ["+ sale.outlet?.outletCode + "]" }}</td>
+                        <td>{{ sale.userId?.fullName +" ["}}{{sale.userId?.userCred.username | splitStr: '@':'first'}}]
+                        </td>
+                        <td style="text-align: center; padding-right: 2rem;">{{ (sale.totalAmountOfItem || 0)
+                            | currency:
+                            "INR" }}</td>
+
+                    </tr>
+                </ng-template>
+            </p-table>
+
+            <div class="table-paginator">
+                <p-paginator [rows]="(size$ | async)!" [totalRecords]="(recordCount$ | async)!"
+                    (onPageChange)="paginate($event)" [showCurrentPageReport]="true"
+                    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} Records"
+                    [rowsPerPageOptions]="[10,20,30]" [scrollLeft]="true">
+                </p-paginator>
+            </div>
+        </div>
+    </div>
+</section>
+<p-overlayPanel #ex>
+    <ng-template pTemplate="content1">
+        <div [formGroup]="exportForm">
+            <div class="flex-flex-column">
+                <div class="flex flex-column">
+                    <label for="">From Date <span class="text-red-500">*</span></label>
+                    <p-calendar class="mt-2 w-full" placeholder="Choose From Date" formControlName="fromDate"
+                        dateFormat="dd/mm/yy"></p-calendar>
+                </div>
+                <div class="mt-4 flex flex-column">
+                    <label for="">To Date <span class="text-red-500">*</span></label>
+                    <p-calendar class="mt-2 w-full" placeholder="Choose To date" formControlName="toDate"
+                        dateFormat="dd/mm/yy"></p-calendar>
+                </div>
+                <div class="mt-4 flex flex-column">
+                    <label for="">Outlet</label>
+                    <app-outlet-dropdown class="mt-2 w-full"
+                        [control]="exportForm.controls['outlet'] | formControl"></app-outlet-dropdown>
+                </div>
+                <div class="mt-5 w-full">
+                    <p-button label="Apply" class="mt-4 w-full" styleClass="w-full" (click)="export(ex)"
+                        [disabled]="!exportForm.valid"></p-button>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+</p-overlayPanel>

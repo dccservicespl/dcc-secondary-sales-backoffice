@@ -1,0 +1,357 @@
+<div class="header pb-3">
+  <div class="header-text">
+    <h3>{{id === "add" ? "Add" : "Update"}} Counter</h3>
+    <p>{{id === "add" ? "Add" : "Update"}} a counter providing relevant and useful information.</p>
+  </div>
+</div>
+<section class="mt-4 shadow-card">
+  <div class="flex justify-content-end"></div>
+  <form [formGroup]="addForm">
+    <div class="grid" [@enter]="{ value: '', params: { delay: 0 } }">
+      <div class="mt-4 col-12 lg:col-4 md:col-4 icon-section">
+        <div class="context-icon">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M13.333 25.3333C13.333 18.7059 18.7056 13.3333 25.333 13.3333C31.9605 13.3333 37.333 18.7059 37.333 25.3333C37.333 31.9608 31.9605 37.3333 25.333 37.3333C18.7056 37.3333 13.333 31.9608 13.333 25.3333Z"
+              fill="#818CF8"
+            />
+            <path
+              d="M38.3131 32.1685C38.1918 32.3984 38.2432 32.6851 38.452 32.8397C40.003 33.9877 41.9222 34.6667 43.9998 34.6667C49.1545 34.6667 53.3331 30.488 53.3331 25.3333C53.3331 20.1787 49.1545 16 43.9998 16C41.9222 16 40.003 16.6789 38.452 17.827C38.2432 17.9817 38.1918 18.2682 38.3131 18.4981C39.3902 20.5392 39.9998 22.8651 39.9998 25.3333C39.9998 27.8016 39.3902 30.1275 38.3131 32.1685Z"
+              fill="#818CF8"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M12.3762 41.8648C15.6625 40.4384 19.9744 40 25.333 40C30.6964 40 35.0113 40.4392 38.2988 41.8688C41.8798 43.4259 44.0564 46.0781 45.1972 49.8229C45.7318 51.5781 44.4134 53.3333 42.5966 53.3333H8.07453C6.25555 53.3333 4.93437 51.5755 5.47069 49.8171C6.61301 46.0717 8.79285 43.4203 12.3762 41.8648Z"
+              fill="#818CF8"
+            />
+            <path
+              d="M39.5158 37.4304C38.4118 37.4989 38.347 38.9821 39.3614 39.4232C42.1411 40.632 44.2342 42.4115 45.7353 44.6827C46.967 46.5464 48.8798 48 51.1137 48H55.8619C57.7478 48 59.1238 46.1261 58.4604 44.2955C58.4222 44.1901 58.3825 44.0856 58.3414 43.9819C57.4283 41.6763 55.8633 39.9789 53.5459 38.8971C51.3702 37.8813 48.6465 37.4621 45.4377 37.3355L45.3849 37.3333H45.3324C43.4422 37.3333 41.4681 37.3091 39.5158 37.4304Z"
+              fill="#818CF8"
+            />
+          </svg>
+        </div>
+      </div>
+      <div class="mt-4 col-12 lg:col-8 md:col-8">
+        <div class="form-header">
+          <h3>Outlet Information</h3>
+          <p>Enter Outlet Information.</p>
+        </div>
+        <div class="mt-4 grid form-container">
+          <div class="col-12 md:col-4 flex flex-column">
+            <label for=""
+              >Outlet Name <span class="text-red-500">*</span></label
+            >
+            <input
+              pInputText
+              class="mt-2"
+              placeholder="Enter Outlet Name"
+              formControlName="outletName"
+            />
+            <div
+              *ngIf="
+                addForm.get('outletName')?.invalid &&
+                addForm.get('outletName')?.touched
+              "
+              class="mt-3"
+            >
+              <div
+                *ngIf="addForm.get('outletName')?.hasError('required')"
+                class="input-err"
+              >
+                <p-message severity="error" text="Outlet Name is required.">
+                </p-message>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 md:col-4 flex flex-column">
+            <label for="">Outlet Code</label>
+            <input
+              pInputText
+              class="mt-2"
+              placeholder="Enter Outlet Code"
+              formControlName="outletCode"
+            />
+          </div>
+          <div class="col-12 md:col-4 flex flex-column">
+            <label for=""
+              >Outlet Type <span class="text-red-500">*</span></label
+            >
+            <app-generic-master-dropdown
+              class="mt-2"
+              fieldType="outlet"
+              [control]="addForm.controls['outletType'] | formControl"
+              placeholder="Choose Outlet Type"
+            ></app-generic-master-dropdown>
+            <div
+              *ngIf="
+                addForm.get('outletType')?.invalid &&
+                addForm.get('outletType')?.touched
+              "
+              class="mt-3"
+            >
+              <div
+                *ngIf="addForm.get('outletType')?.hasError('required')"
+                class="input-err"
+              >
+                <p-message severity="error" text="Outlet Type is required.">
+                </p-message>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 md:col-4 flex flex-column">
+            <label for=""
+              >Outlet Channel <span class="text-red-500">*</span></label
+            >
+            <app-generic-master-dropdown
+              class="mt-2"
+              fieldType="outlet_channel"
+              [control]="addForm.controls['outletChannel'] | formControl"
+              placeholder="Choose Outlet Type"
+            ></app-generic-master-dropdown>
+            <div
+              *ngIf="
+                addForm.get('outletChannel')?.invalid &&
+                addForm.get('outletChannel')?.touched
+              "
+              class="mt-3"
+            >
+              <div
+                *ngIf="addForm.get('outletChannel')?.hasError('required')"
+                class="input-err"
+              >
+                <p-message severity="error" text="Outlet Channel is required.">
+                </p-message>
+              </div>
+            </div>
+          </div>
+          <!-- <div class="col-12 md:col-4 flex flex-column">
+                        <label for="">distributor name</label>
+                        <p-autocomplete [suggestions]="[]" class="mt-2 w-full" formControlName = 
+                            placeholder="search distributor"></p-autocomplete>
+                    </div> -->
+          <div class="col-12 md:col-4 flex flex-column">
+            <label for="">Market Name </label>
+            <input
+              pInputText
+              class="mt-2"
+              placeholder="Enter Market Name"
+              formControlName="marketName"
+            />
+          </div>
+          <!-- <div class="col-12 md:col-4 flex flex-column">
+                        <label for="">Beat Name <span>*</span></label>
+                        <app-beat-name-dropdown class="mt-2" placeholder="Choose Beat Name"
+                            [control]="addForm.controls['beatName'] | formControl"></app-beat-name-dropdown>
+                        <div *ngIf="addForm.get('beatName')?.invalid && addForm.get('beatName')?.touched" class="mt-3">
+                            <div *ngIf="addForm.get('beatName')?.hasError('required')" class="input-err">
+                                <p-message severity="error" text="Beat Name is required."> </p-message>
+                            </div>
+                        </div>
+                    </div> -->
+          <div class="col-12 md:col-4 flex flex-column">
+            <label for=""
+              >Product Division <span class="text-red-500">*</span></label
+            >
+            <app-generic-master-dropdown
+              class="mt-2"
+              fieldType="division"
+              [control]="addForm.controls['division'] | formControl"
+              placeholder="choose division"
+            ></app-generic-master-dropdown>
+            <div
+              *ngIf="
+                addForm.get('division')?.invalid &&
+                addForm.get('division')?.touched
+              "
+              class="mt-3"
+            >
+              <div
+                *ngIf="addForm.get('division')?.hasError('required')"
+                class="input-err"
+              >
+                <p-message
+                  severity="error"
+                  text="Product Division is required."
+                >
+                </p-message>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 md:col-4 flex flex-column">
+            <label for=""
+              >Company Zone <span class="text-red-500">*</span></label
+            >
+            <app-generic-master-dropdown
+              class="mt-2"
+              fieldType="zone"
+              [control]="addForm.controls['zone'] | formControl"
+              placeholder="Choose Company Zone"
+            ></app-generic-master-dropdown>
+            <div
+              *ngIf="
+                addForm.get('zone')?.invalid && addForm.get('zone')?.touched
+              "
+              class="mt-3"
+            >
+              <div
+                *ngIf="addForm.get('zone')?.hasError('required')"
+                class="input-err"
+              >
+                <p-message severity="error" text="Company Zone is required.">
+                </p-message>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid" [@enter]="{ value: '', params: { delay: 50 } }">
+      <div class="mt-4 col-12 lg:col-4 md:col-4 icon-section">
+        <div class="context-icon">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M10.2401 2.56V7.68H5.12012V61.44H19.2001V49.92H24.3201V61.44H38.4001V7.68H33.2801V2.56H10.2401ZM12.8001 12.8H15.3601V15.36H12.8001V12.8ZM17.9201 12.8H20.4801V15.36H17.9201V12.8ZM23.0401 12.8H25.6001V15.36H23.0401V12.8ZM28.1601 12.8H30.7201V15.36H28.1601V12.8ZM40.9601 17.92V23.04H43.5201V25.6H40.9601V28.16H43.5201V30.72H40.9601V33.28H43.5201V35.84H40.9601V38.4H43.5201V40.96H40.9601V43.52H43.5201V46.08H40.9601V48.64H43.5201V51.2H40.9601V53.76H43.5201V56.32H40.9601V61.44H58.8801V17.92H40.9601ZM12.8001 19.2H15.3601V24.32H12.8001V19.2ZM17.9201 19.2H20.4801V24.32H17.9201V19.2ZM23.0401 19.2H25.6001V24.32H23.0401V19.2ZM28.1601 19.2H30.7201V24.32H28.1601V19.2ZM46.0801 23.04H48.6401V25.6H46.0801V23.04ZM51.2001 23.04H53.7601V25.6H51.2001V23.04ZM12.8001 26.88H15.3601V32H12.8001V26.88ZM17.9201 26.88H20.4801V32H17.9201V26.88ZM23.0401 26.88H25.6001V32H23.0401V26.88ZM28.1601 26.88H30.7201V32H28.1601V26.88ZM46.0801 28.16H48.6401V30.72H46.0801V28.16ZM51.2001 28.16H53.7601V30.72H51.2001V28.16ZM46.0801 33.28H48.6401V35.84H46.0801V33.28ZM51.2001 33.28H53.7601V35.84H51.2001V33.28ZM12.8001 34.56H15.3601V39.68H12.8001V34.56ZM17.9201 34.56H20.4801V39.68H17.9201V34.56ZM23.0401 34.56H25.6001V39.68H23.0401V34.56ZM28.1601 34.56H30.7201V39.68H28.1601V34.56ZM46.0801 38.4H48.6401V40.96H46.0801V38.4ZM51.2001 38.4H53.7601V40.96H51.2001V38.4ZM12.8001 42.24H15.3601V47.36H12.8001V42.24ZM17.9201 42.24H20.4801V47.36H17.9201V42.24ZM23.0401 42.24H25.6001V47.36H23.0401V42.24ZM28.1601 42.24H30.7201V47.36H28.1601V42.24ZM46.0801 43.52H48.6401V46.08H46.0801V43.52ZM51.2001 43.52H53.7601V46.08H51.2001V43.52ZM46.0801 48.64H48.6401V51.2H46.0801V48.64ZM51.2001 48.64H53.7601V51.2H51.2001V48.64ZM12.8001 49.92H15.3601V56.32H12.8001V49.92ZM28.1601 49.92H30.7201V56.32H28.1601V49.92ZM46.0801 53.76H48.6401V56.32H46.0801V53.76ZM51.2001 53.76H53.7601V56.32H51.2001V53.76Z"
+              fill="#818CF8"
+            />
+          </svg>
+        </div>
+      </div>
+      <div class="mt-4 col-12 lg:col-8 md:col-8">
+        <div class="form-header">
+          <h3>Owner's Information</h3>
+          <p>Enter Relevant and useful owner's information.</p>
+        </div>
+        <div class="mt-4 grid form-container">
+          <div class="col-12 md:col-4 flex flex-column">
+            <label for="">Full Name</label>
+            <input
+              pInputText
+              class="mt-2"
+              placeholder="Enter Full Name"
+              formControlName="ownerFullName"
+            />
+          </div>
+          <div class="col-12 md:col-4 flex flex-column">
+            <label for="">Contact Number</label>
+            <p-inputNumber
+              class="mt-2"
+              placeholder="Enter 10 digit contact no."
+              formControlName="ownerContactNumber"
+            ></p-inputNumber>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid" [@enter]="{ value: '', params: { delay: 100 } }">
+      <div class="mt-4 col-12 lg:col-4 md:col-4 icon-section">
+        <div class="context-icon">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M31.9922 1.99219C19.8656 1.99219 9.9961 11.8656 9.99609 23.9922C9.99609 45.3297 30.7539 61.5508 30.7539 61.5508C31.4831 62.1315 32.5169 62.1315 33.2461 61.5508C33.2461 61.5508 54.0079 45.3297 54.0078 23.9922C54.0078 11.8656 44.1188 1.99219 31.9922 1.99219ZM31.9922 13.9961C37.4913 13.9961 42.0039 18.4931 42.0039 23.9922C42.0039 29.4914 37.4914 34 31.9922 34C26.493 34 21.9961 29.4914 21.9961 23.9922C21.9961 18.4931 26.493 13.9961 31.9922 13.9961Z"
+              fill="#818CF8"
+            />
+          </svg>
+        </div>
+      </div>
+      <div class="mt-4 col-12 lg:col-8 md:col-8">
+        <div class="form-header">
+          <h3>Address Information</h3>
+          <p>Enter counter's address information</p>
+        </div>
+        <div class="mt-4 grid form-container">
+          <div class="col-12 md:col-8 flex flex-column">
+            <label for="">Address </label>
+            <textarea
+              pInputTextarea
+              class="mt-2"
+              row="15"
+              formControlName="address"
+              placeholder="Enter address"
+            >
+            </textarea>
+          </div>
+          <div class="col-12 md:col-4 flex flex-column">
+            <label for="">City</label>
+            <input
+              pInputText
+              class="mt-2"
+              placeholder="Enter City"
+              formControlName="city"
+            />
+          </div>
+          <div class="col-12 md:col-4 flex flex-column">
+            <label for="">Region</label>
+            <app-region-autocomplete
+              class="mt-2"
+              label="Choose Region"
+              [control]="addForm.controls['region'] | formControl"
+            ></app-region-autocomplete>
+          </div>
+          <div class="col-12 md:col-4 flex flex-column">
+            <label for="">Pin Code</label>
+            <p-inputNumber
+              class="mt-2"
+              placeholder="Enter Pin Code"
+              formControlName="pin"
+              [useGrouping]="false"
+              [maxlength]="6"
+            ></p-inputNumber>
+          </div>
+          <div class="col-12 md:col-4 flex flex-column">
+            <label for="">Latitude</label>
+            <p-inputNumber
+              class="mt-2"
+              placeholder="Enter Latitude"
+              formControlName="latitude"
+              [maxFractionDigits]="20"
+            ></p-inputNumber>
+          </div>
+          <div class="col-12 md:col-4 flex flex-column">
+            <label for="">Longitude</label>
+            <p-inputNumber
+              class="mt-2"
+              placeholder="Enter Longitude"
+              formControlName="longitude"
+              [maxFractionDigits]="20"
+            ></p-inputNumber>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="mt-4 flex justify-content-center align-items-center">
+    <div class="action-btn-tertiary">
+      <button pButton class="" label="back" routerLink="../"></button>
+    </div>
+    <button
+      pButton
+      class="ml-4"
+      [label]="id === 'add' ? 'Save' : 'Update'"
+      [disabled]="!addForm.valid"
+      (click)="createOrUpdate()"
+    ></button>
+  </div>
+</section>

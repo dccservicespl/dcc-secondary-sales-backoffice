@@ -1,0 +1,148 @@
+<section class="" data-bs-backdrop="static">
+    <div class="header">
+        <div class="header-text">
+            <h3>Outlet Stock</h3>
+            <p>View month wise Outlet Stock.</p>
+        </div>
+    </div>
+    <div class="mt-4 shadow-card flex justify-content-between" [formGroup]="filters">
+        <div class="grid">
+            <div class="col-12 md:col-4 lg:col-4">
+                <p-calendar class="w-full" view="month" dateFormat="mm/yy" placeholder="Select Month"
+                    formControlName="month"></p-calendar>
+            </div>
+            <div class="col-12 md:col-4 lg:col-4">
+                <app-outlet-dropdown [control]="filters.controls['outlet'] | formControl"></app-outlet-dropdown>
+            </div>
+            <!-- <div class="col-12 md:col-4 lg:col-4" style="text-align: right;">
+                 <div class=""style="text-align: right;">
+                    <button pButton label="Export" icon="pi pi-file-export"></button>
+                </div>
+            </div> -->
+
+            <div class="col-12 md:col-4 lg:col-4">
+                <app-category-dropdown [control]="filters.controls['category'] | formControl"
+                    (categorySelected)="onCategorySelected($event)" [parent]="0"></app-category-dropdown>
+            </div>
+            <div class="col-12 md:col-4 lg:col-4">
+                <app-category-dropdown [control]="filters.controls['categorylist'] | formControl"
+                    [parent]="parent"></app-category-dropdown>
+            </div>
+            <div class="col-12 md:col-3 lg:col-3">
+                <p-button label="Search" icon="pi pi-search" class="w-full" [style]="{'width':'100%'}"
+                    (onClick)="applyFilters()"></p-button>
+            </div>
+            <div class="col-12 md:col-1 lg:col-1">
+                <p-button icon="pi pi-filter-slash" [style]="{'width':'100%'}" styleClass="p-button-outlined"
+                    (onClick)="clearFilters()"></p-button>
+            </div>
+        </div>
+
+
+    </div>
+
+    <div class="mt-4 shadow-card content">
+        <h3>Overall Stock</h3>
+        <!-- <div class="mt-2" style="display: flex; justify-content: flex-end">
+            <button pButton icon="pi pi-refresh" (click)="refreshStocks()" label="Transfer Stocks"
+                [disabled]="(stocksTransferred$ | async)"></button>
+        </div> -->
+        <div class="mt-4 user-table">
+
+            <p-table [tableStyle]="{'min-width':'50rem'}" styleClass="p-datatable-striped" [value]="[[]]">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="text-center">Opening</th>
+                        <th class="text-center">Purchase</th>
+                        <th class="text-center">Purchase Return</th>
+                        <th class="text-center">Sale</th>
+                        <th class="text-center">Sale Return</th>
+                        <th class="text-center">Damage</th>
+                        <th class="text-center">Closing Stock</th>
+                    </tr>
+
+                </ng-template>
+                <ng-template pTemplate="body">
+                    <tr [@enter]="{value: ''}">
+
+                        <td class="text-center">{{obj?.totalopening}}<div>{{obj?.totalopeningamount | currency: 'INR'}}
+                            </div>
+                        </td>
+                        <td class="text-center">{{obj?.totalpurchase}}<div>{{obj?.totalpurchaseamount | currency:
+                                'INR'}}</div>
+                        </td>
+                        <td class="text-center">{{obj?.totalpurchasereturn || 0}}<div>{{obj?.totalpurchasereturnamount |
+                                currency: 'INR'}}</div>
+                        </td>
+                        <td class="text-center">{{obj?.totalsale || 0}}<div>{{obj?.totalsaleamount | currency: 'INR'}}
+                            </div>
+                        </td>
+                        <td class="text-center">{{obj?.totalsalereturn || 0}}<div>{{obj?.totalsalereturnammount |
+                                currency: 'INR'}}</div>
+                        </td>
+                        <td class="text-center">{{obj?.totaldamage || 0}}<div>{{obj?.totaldamageammount | currency:
+                                'INR'}}</div>
+                        </td>
+                        <td class="text-center">{{obj?.totalclosing || 0}}<div>{{obj?.totalclosingammount | currency:
+                                'INR'}}</div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+
+
+
+    <div class="mt-4 shadow-card content">
+        <div class="mt-4 user-table">
+            <p-table [tableStyle]="{'min-width':'50rem'}" [value]="(outletStockList$ || [] | async)"
+                styleClass="p-datatable-striped">
+                <ng-template pTemplate="emptymessage">
+                    <div>
+                        <span class="no-record-message">No records found</span>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th style="width: 20rem">Product Name</th>
+                        <th class="text-center">Opening</th>
+                        <th class="text-center">Purchase</th>
+                        <th class="text-center">Purchase Return</th>
+                        <th class="text-center">Sale</th>
+                        <th class="text-center">Sale Return</th>
+                        <th class="text-center">Damage</th>
+                        <th class="text-center">Closing Stock</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-stock let-i="rowIndex">
+                    <tr [@enter]="{value: '', params: {delay: i * 100}}">
+                        <td class="link">{{stock.productId.productName ||
+                            0}}[{{stock.productId?.productCode}}]-{{stock.productId?.size}}{{stock.productId?.unit}}-{{stock.productId.productMRP|
+                            currency:'INR'}}</td>
+                        <td class="text-center">{{stock.openingStock || 0}}<div>{{stock.openingStockAmount |
+                                currency:'INR'}}</div>
+                        </td>
+                        <td class="text-center">{{stock.purchase || 0}}<div>{{stock.purchaseAmount | currency:'INR'}}
+                            </div>
+                        </td>
+                        <td class="text-center">{{stock.purchaseReturn || 0}}<div>{{stock.purchaseReturnAmount |
+                                currency:'INR'}}</div>
+                        </td>
+                        <td class="text-center">{{stock.sale || 0}} <div>{{stock.saleAmount | currency:'INR'}}</div>
+                        </td>
+                        <td class="text-center">{{stock.saleReturn || 0}}<div>{{stock.saleReturnAmount |
+                                currency:'INR'}}</div>
+                        </td>
+                        <td class="text-center">{{stock.damage || 0}}<div>{{stock.damageAmount || 0 | currency:'INR' }}
+                            </div>
+                        </td>
+                        <td class="text-center">{{stock.closingStock || 0}} <div>{{stock.closingStockAmount |
+                                currency:'INR'}}</div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</section>
